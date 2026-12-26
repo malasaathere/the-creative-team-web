@@ -9,7 +9,7 @@ import { PillLink } from "@/components/ui/PillLink";
 import { Container } from "@/components/ui/Section";
 import { crafts } from "@/content/home";
 import { site, testimonials } from "@/content/site";
-import { vars } from "@/lib/utils";
+import { asset, vars } from "@/lib/utils";
 
 const h2 = "text-[clamp(36px,5vw,68px)] leading-[1.02] font-semibold tracking-[-0.04em]";
 
@@ -115,7 +115,7 @@ function HeroNotes() {
         <path d="M1200 650C1210 740 1190 815 1130 868" />
       </svg>
       <div className={`${card} top-[388px] left-11 w-[196px] -rotate-6`}>
-        <Image src="/brand/crentive-mark.png" alt="" width={52} height={20} className="mb-5.5 h-5 w-auto" />
+        <Image src={asset("/brand/crentive-mark.png")} alt="" width={52} height={20} className="mb-5.5 h-5 w-auto" />
         <p className="text-lg leading-tight font-semibold">
           One team.
           <br />
@@ -128,7 +128,7 @@ function HeroNotes() {
           {[crafts[0], crafts[4], crafts[7]].map((c) => (
             <Image
               key={c.slug}
-              src={c.tile.src!}
+              src={asset(c.tile.src!)}
               alt=""
               width={38}
               height={38}

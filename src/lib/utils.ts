@@ -24,3 +24,8 @@ export const toneHex: Record<Tone, string> = {
 export function vars(v: Record<`--${string}`, string | number>) {
   return v as React.CSSProperties;
 }
+
+/** Path to a file in /public, including the site's sub-folder on GitHub Pages. */
+export function asset(path: string) {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}

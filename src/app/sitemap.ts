@@ -4,6 +4,8 @@ import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
   const pages = ["", "/services", "/packages", "/work", "/shop", "/about", "/contact", "/book"];

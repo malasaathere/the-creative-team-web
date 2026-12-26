@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useActionState, useId } from "react";
-import { sendInquiry } from "@/app/contact/actions";
+import { sendInquiry } from "@/lib/inquiry";
 import { cn } from "@/lib/utils";
 import { Arrow, pillClass } from "@/components/ui/PillLink";
 import { budgets, topics, type InquiryState } from "@/validators/inquiry";

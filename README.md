@@ -4,18 +4,18 @@ The public site for The crentive Team: services, packages, portfolio, shop previ
 contact. Built from the [website plan](https://claude.ai/artifact/YTRxiEkRcbrQvGubhSpwr9) and
 [light design](https://claude.ai/artifact/WQ5A54ECxSLeVDPYiLZz3X).
 
-**Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · GSAP +
+**Stack:** Next.js 16 (App Router, static export) · TypeScript · Tailwind CSS 4 · GSAP +
 ScrollTrigger · Lenis · Zod. Fonts (Plus Jakarta Sans, Inter) are self-hosted.
 
 ## Run it
 
 ```bash
 npm install
-cp .env.example .env.local   # optional: only needed to email enquiries
+cp .env.example .env.local   # optional: only needed to send enquiries
 npm run dev                  # http://localhost:3000
 ```
 
-`npm run build` prerenders every page as static HTML. `npm run lint` checks the code.
+`npm run build` writes the whole site to `out/` as static files. `npm run lint` checks the code.
 
 ## Where things live
 
@@ -23,7 +23,7 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | `src/content/` | All site content: services, packages, projects, products, team, awards, slogans. Edit these to change copy, prices and images. Text in `[brackets]` is a placeholder. |
 | `src/app/` | Pages: home, `services/[slug]`, `packages`, `work/[slug]`, `shop/[slug]`, `about`, `contact`, `book`, `privacy`, `terms`. |
-| `src/app/contact/actions.ts` | Server Action for the enquiry form (contact, booking request, shop order request). |
+| `src/lib/inquiry.ts` | Checks and sends the enquiry form (contact, booking request, shop order request). |
 | `src/content/home.ts` | Pictures and links for the home page sections. |
 | `src/components/home/` | Home page sections: hero ring, services staircase, work gallery, website fan, client arch. |
 | `src/components/sections/` | Shared sections: service rows, stats, awards list, work grid, CTA. |
@@ -54,7 +54,18 @@ and every token inside it flips.
 - Phase 6 — shop cart and checkout (order requests, bank transfer / COD / pickup).
 - Admin area, auth, preloader and page transitions.
 
+## Deploy (GitHub Pages)
+
+Every push to `main` builds the site and publishes it (`.github/workflows/deploy.yml`). One-time
+setup in the repo settings:
+
+1. **Pages > Source:** choose **GitHub Actions**.
+2. **Secrets and variables > Actions > Variables:** add `FORM_ENDPOINT` with the address from a form
+   service such as Formspree. Without it, the enquiry form tells visitors to email instead.
+
+GitHub Pages has no server, so booking with live slots, checkout and the admin area will need a
+different host (or a separate backend).
+
 ## Environment
 
-See `.env.example`. Without `RESEND_API_KEY` and `CONTACT_TO_EMAIL`, enquiries are logged to
-the server console instead of emailed.
+See `.env.example`.

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { MediaRef } from "@/content/types";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 
 type Props = {
   media: MediaRef;
@@ -21,7 +21,7 @@ export function Media({ media, tone = "#0078FF", className, imgClassName, sizes 
   if (media.src) {
     return (
       <Image
-        src={media.src}
+        src={asset(media.src)}
         alt={media.alt}
         fill
         sizes={sizes}
