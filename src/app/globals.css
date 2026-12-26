@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   crentive brand tokens
+   Colours, type and radius from the website plan. Use them through
+   Tailwind classes (bg-bg, text-muted, rounded-hero, font-display…)
+   or as CSS variables (var(--color-blue)).
+------------------------------------------------------------------- */
+@theme {
+  --color-bg: #fbfbfc;
+  --color-surface: #ffffff;
+  --color-card: #e8eaee;
+  --color-line: #dfe3e9;
+  --color-line-strong: #c9d3e2;
+  --color-text: #0a0c10;
+  --color-soft: #414856;
+  --color-muted: #5b6270;
+  --color-blue: #0078ff;
+  /* blue for small text and links (passes contrast on white) */
+  --color-blue-light: #0066db;
+
+  /* one tone per service */
+  --color-design: #0078ff;
+  --color-photo: #2b93ff;
+  --color-video: #4a6fe8;
+  --color-web: #0047b3;
+  --color-social: #00c2ff;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+
+  --radius-hero: 32px;
+  --radius-card: 24px;
+  --radius-media: 20px;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+/* Flips every token for dark cards and photo overlays placed on the light page */
+.on-dark {
+  --color-bg: #0a0c10;
+  --color-surface: #14171d;
+  --color-card: #1b1f27;
+  --color-line: rgb(255 255 255 / 0.16);
+  --color-line-strong: rgb(255 255 255 / 0.4);
+  --color-text: #ffffff;
+  --color-soft: #d5dae3;
+  --color-muted: #a9b1bf;
+  --color-blue-light: #6fb4ff;
+  color: var(--color-text);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-blue);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-light);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ------------------------------------------------------------------
+   Motion utilities
+------------------------------------------------------------------- */
+
+/* Headline lines rise out of a mask on load */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.rise {
+  display: block;
+  animation: rise 1.1s var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * 0.08s + 0.1s);
+}
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fade-up 1.2s var(--ease-expo) both;
+  animation-delay: var(--delay, 0.5s);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dot-drop {
+  display: inline-block;
+  animation: dot-drop 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both 1.1s;
+}
+@keyframes dot-drop {
+  from {
+    transform: translateY(-1.2em);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Scroll reveals (only hide when JS is running) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1s var(--ease-expo),
+    transform 1.1s var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 0.08s);
+}
+/* Image wipe: the wrapper stays observable, its inner layer is clipped */
+.js [data-reveal="clip"] {
+  opacity: 1;
+  transform: none;
+}
+.js [data-reveal="clip"] > * {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.15);
+  transition:
+    clip-path 1.2s var(--ease-expo),
+    transform 1.4s var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 0.1s);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+.js [data-reveal="clip"].is-in > * {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
+/* Black-and-white tiles that turn to colour */
+.bw {
+  filter: grayscale(1);
+  transition:
+    filter 0.6s ease,
+    transform 0.8s var(--ease-expo);
+}
+.group:hover .bw {
+  filter: none;
+  transform: scale(1.04);
+}
+
+.lift {
+  transition: transform 0.5s var(--ease-expo);
+}
+.lift:hover {
+  transform: translateY(-6px);
+}
+
+/* ------------------------------------------------------------------
+   Home page
+------------------------------------------------------------------- */
+
+/* Hero: service cards orbit the photographer in 3D. The portrait sits at
+   depth 0, so cards pass in front of and behind it. */
+.stage {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+}
+.scene {
+  position: absolute;
+  inset: auto 0 0;
+  height: 664px;
+  perspective: 1800px;
+  perspective-origin: 50% 40%;
+  transform-style: preserve-3d;
+  transform: scale(0.72);
+  transform-origin: 50% 100%;
+}
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 412px;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: ring-spin 48s linear infinite;
+}
+.scene:hover .ring {
+  animation-play-state: paused;
+}
+@keyframes ring-spin {
+  from {
+    transform: rotateX(-9deg) rotateY(-14deg);
+  }
+  to {
+    transform: rotateX(-9deg) rotateY(-374deg);
+  }
+}
+.ring-card {
+  position: absolute;
+  left: -98px;
+  top: -58px;
+  width: 196px;
+  height: 116px;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * 45deg)) translateZ(430px);
+}
+.ring-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  backface-visibility: hidden;
+}
+.ring-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Circular "Seen. Heard. Remembered." badge */
+.badge-turn {
+  animation: badge-turn 30s linear infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes badge-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fanned website mockups */
+.fan {
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  width: 940px;
+  height: 300px;
+  margin-left: -470px;
+  text-align: left;
+  transform: scale(0.46);
+}
+.fan-card {
+  position: absolute;
+  width: 330px;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 26px 50px rgb(16 24 40 / 0.22);
+  transform: rotate(var(--tilt));
+  transition: transform 0.5s var(--ease-expo);
+}
+.fan-card:hover {
+  z-index: 5;
+  transform: translateY(-18px);
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    height: 664px;
+    margin-top: -12px;
+  }
+  .scene {
+    transform: none;
+  }
+  .fan {
+    top: 128px;
+    transform: none;
+  }
+}
+
+/* Faint blueprint grid behind the footer and page headers */
+.blueprint {
+  background-image:
+    linear-gradient(#e9eef6 1px, transparent 1px), linear-gradient(90deg, #e9eef6 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(transparent, #000 60%);
+}
+
+/* The footer wordmark's blue light: rests on the logo's dot, follows the mouse */
+.word-light {
+  mask-image: radial-gradient(circle 300px at var(--mx, 58.2%) var(--my, 88%), #000, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal],
+  .js [data-reveal="clip"] {
+    opacity: 1;
+    transform: none;
+  }
+  .js [data-reveal="clip"] > * {
+    clip-path: none;
+    transform: none;
+  }
+  .ring,
+  .badge-turn {
+    animation: none;
+  }
+  .ring {
+    transform: rotateX(-9deg) rotateY(-14deg);
+  }
+}
