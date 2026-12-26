@@ -13,18 +13,18 @@ export const site = {
     "We turn ideas into visual identities, meaningful content and digital experiences built to move brands forward.",
   logo: "/brand/crentive-logo.svg" as string | null,
   contact: {
-    email: "[hello@yourdomain.com]",
-    phone: "[+94 00 000 0000]",
+    email: "thecreativeteam04@gmail.com",
+    phone: "[+94 76 948 1243]",
     location: "Sri Lanka",
     /** Shown on the home page hero card. */
     nextFree: "[date]",
     hours: "[Mon–Fri, 9:00–18:00]",
   },
   social: [
-    { label: "Instagram", href: "#" },
-    { label: "TikTok", href: "#" },
-    { label: "Facebook", href: "#" },
-    { label: "LinkedIn", href: "#" },
+    { label: "Instagram", href: "https://www.instagram.com/thecreativeteam04" },
+    //{ label: "TikTok", href: "#" },
+    { label: "Facebook", href: "https://www.facebook.com/share/1AH5164J9c/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/thecreativeteam04/" },
   ],
   year: "2026",
 };
