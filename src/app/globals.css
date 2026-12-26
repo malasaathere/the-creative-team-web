@@ -334,6 +334,209 @@ html.lenis body {
   mask-image: radial-gradient(circle 300px at var(--mx, 58.2%) var(--my, 88%), #000, transparent);
 }
 
+/* ------------------------------------------------------------------
+   Intro (see components/motion/Intro.tsx)
+   0.0 grid  0.35 "en." is written  1.5 opens into the word
+   2.75 blue flood  3.2 clears in squares  4.0 done
+   `intro` is on <html> only while it plays, so page entrances wait for it.
+------------------------------------------------------------------- */
+.intro-stage {
+  display: none;
+}
+.intro .intro-stage {
+  --w: min(84vw, 920px);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  overflow: hidden;
+  animation: intro-end 4.05s forwards;
+}
+.intro-skip .intro-stage {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.intro-scene {
+  position: absolute;
+  inset: 0;
+  background: #fbfbfc;
+  animation: intro-hide 0.01s linear 3.2s forwards;
+}
+.intro-grid {
+  position: absolute;
+  inset: 0;
+  background-position: 50% 50%;
+  background-size: 64px 64px;
+}
+.intro-grid-v {
+  background-image: linear-gradient(90deg, #d3dff2 1px, transparent 1px);
+  animation: intro-draw-v 0.8s var(--ease-expo) both;
+}
+.intro-grid-h {
+  background-image: linear-gradient(#d3dff2 1px, transparent 1px);
+  animation: intro-draw-h 0.8s var(--ease-expo) 0.1s both;
+}
+.intro-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  overflow: visible;
+  transform: translate(-50%, -50%);
+}
+/* Starts close up on "en.", then pulls back to the whole word */
+.intro-cam {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: intro-cam 0.75s cubic-bezier(0.65, 0, 0.2, 1) 1.5s both;
+}
+.intro-pen {
+  stroke-dasharray: 1 2;
+  animation: intro-write 0.85s cubic-bezier(0.6, 0, 0.25, 1) 0.35s both;
+}
+/* The mark is bolder than the word: it slims down while the camera moves */
+.intro-mark {
+  animation: intro-fade 0.35s linear 1.7s both;
+}
+.intro-en {
+  animation: intro-show 0.01s linear 1.5s both;
+}
+.intro-letter {
+  animation: intro-rise 0.65s var(--ease-expo) both;
+  animation-delay: calc(1.68s + var(--i) * 0.08s);
+}
+.intro-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-dot 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) 1.1s both;
+}
+/* Grows out of the logo's dot, wherever the word sits on screen */
+.intro-flood {
+  --at: calc(50% + var(--w) * 0.0822) calc(50% + var(--w) * 0.0707);
+  position: absolute;
+  inset: 0;
+  background: var(--color-blue);
+  animation: intro-flood 0.45s cubic-bezier(0.7, 0, 0.6, 1) 2.75s both;
+}
+.intro-cells {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(5, 1fr) / repeat(9, 1fr);
+  visibility: hidden;
+  animation: intro-unhide 0.01s linear 3.2s forwards;
+}
+@media (orientation: portrait) {
+  .intro-cells {
+    grid-template: repeat(9, 1fr) / repeat(5, 1fr);
+  }
+}
+.intro-cells span {
+  background: var(--color-blue);
+  box-shadow: 0 0 0 1px var(--color-blue);
+  animation: intro-cell 0.35s ease-in both;
+  animation-delay: calc(3.22s + var(--i) * 0.035s);
+}
+
+/* The page's own entrance starts as the blue clears */
+.intro .rise {
+  animation-delay: calc(var(--i, 0) * 0.08s + 3.3s);
+}
+.intro .fade-up {
+  animation-delay: calc(var(--delay, 0.5s) + 3.2s);
+}
+.intro .dot-drop {
+  animation-delay: 3.9s;
+}
+
+@keyframes intro-end {
+  to {
+    visibility: visible;
+  }
+}
+@keyframes intro-hide {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes intro-unhide {
+  to {
+    visibility: visible;
+  }
+}
+@keyframes intro-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-draw-v {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes intro-draw-h {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes intro-write {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-cam {
+  from {
+    transform: translate(-240.8px, -106.9px) scale(1.7);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(215px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-dot {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-flood {
+  from {
+    clip-path: circle(0 at var(--at));
+  }
+  to {
+    clip-path: circle(125vmax at var(--at));
+  }
+}
+@keyframes intro-cell {
+  to {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
