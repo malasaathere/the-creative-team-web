@@ -9,7 +9,7 @@ import { vars } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Photography, videography, motion graphics, websites, events, digital and social media marketing, and branding from one studio.",
+    "Photography, videography, graphic design, motion graphics, websites, events, digital and social media marketing, and branding from one studio.",
 };
 
 const process = [
@@ -24,7 +24,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="What we do"
-        title={"Eight crafts.\nOne team"}
+        title={"Nine crafts.\nOne team"}
         intro="From the first logo sketch to the last post of a campaign, every service is handled by the same team, so your brand never loses its voice between suppliers."
       >
         <PillLink href="/book" className="self-start">

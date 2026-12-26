@@ -98,9 +98,19 @@ export const crafts: Craft[] = [
       media: media(`${B}/tote.jpg`, "Black tote bag with the crentive mark"),
     },
   },
+  {
+    slug: "graphic-design",
+    label: "Graphic design",
+    tile: media(`${B}/cards.jpg`, "Black crentive business cards"),
+    work: {
+      title: "Stationery system",
+      href: "/work/stationery-system",
+      media: media(`${B}/stationery.jpg`, "crentive letterhead and blue envelope"),
+    },
+  },
 ];
 
-/** Eight columns that form the arch above the client quotes. */
+/** The columns that form the arch above the client quotes. */
 export const arch: MediaRef[][] = [
   [media(`${P}/stairs.jpg`, "White staircase"), media(`${B}/cards.jpg`, "Black crentive business cards")],
   [

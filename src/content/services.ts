@@ -581,6 +581,77 @@ export const services: Service[] = [
       sharedFaqs.pay,
     ],
   },
+  {
+    slug: "graphic-design",
+    number: "09",
+    name: "Graphic design",
+    shortName: "Graphic design",
+    tone: "design",
+    summary: "Posters, flyers, social graphics, menus and merchandise, designed to be noticed and ready to print or post.",
+    tags: ["Posters & flyers", "Social graphics", "Print-ready artwork"],
+    bookLabel: "Start a design",
+    offeringsHeading: {
+      eyebrow: "What we design",
+      title: "On paper, on screen,\non a tote bag",
+      body: "One-off pieces or a steady flow of them. Bring your own brand and we'll follow it, or ask us to build one first.",
+    },
+    offerings: [
+      {
+        title: "Print design",
+        body: "Business cards, flyers, menus, brochures and invitations.",
+        media: { src: "/images/brand/cards.jpg", alt: "Black crentive business cards" },
+      },
+      {
+        title: "Posters & ads",
+        body: "Posters, banners, billboards and graphics for social media.",
+        media: { src: "/images/placeholders/marketing.jpg", alt: "A blank billboard over a rainy street with a tuk-tuk passing" },
+      },
+      {
+        title: "Merchandise",
+        body: "Artwork for totes, tees, stickers and labels.",
+        media: { src: "/images/brand/tote.jpg", alt: "Black tote bag with the crentive mark" },
+      },
+    ],
+    steps: [
+      { title: "Brief", body: "Tell us what it's for, where it will appear and when you need it." },
+      { title: "First draft", body: "We send a first design with your real text and pictures in place." },
+      { title: "Refine", body: "You mark up what to change and we work through it together." },
+      { title: "Hand over", body: "Print-ready and screen-ready files, sized for every place you'll use them." },
+    ],
+    packages: [
+      {
+        id: "design-starter",
+        name: "Starter",
+        priceFrom: null,
+        blurb: "For one piece you need done well.",
+        features: ["1 design, such as a poster or flyer", "2 rounds of changes", "Print and screen files"],
+        cta: "Book Starter",
+      },
+      {
+        id: "design-pro",
+        name: "Pro",
+        priceFrom: null,
+        blurb: "A matching set for a launch, an event or a season.",
+        features: ["Up to 5 matching designs", "Social media sizes included", "3 rounds of changes", "Help with your printer"],
+        highlighted: true,
+        cta: "Book Pro",
+      },
+      {
+        id: "design-studio",
+        name: "Studio",
+        priceFrom: null,
+        blurb: "Ongoing design for teams that always need something.",
+        features: ["Designs every month", "Editable templates for your team", "Photos to go with the designs", "A dedicated designer"],
+        cta: "Talk to us",
+      },
+    ],
+    faqs: [
+      { q: "How long does a design take?", a: "[Your timeline, for example: three to five working days for a poster.]" },
+      { q: "Do you print it too?", a: "[Your answer, for example: we prepare the files and can arrange printing with a partner.]" },
+      { q: "Can you follow our existing brand?", a: "Yes. Send us your logo, colours and fonts and we'll design within them." },
+      sharedFaqs.pay,
+    ],
+  },
 ];
 
 export function getService(slug: string) {

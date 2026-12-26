@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  // Every service, then graphic design. Only offer the ones that have work to show.
-  const filters = [...services.map((s) => ({ slug: s.slug as string, label: s.shortName })), { slug: "graphic-design", label: "Graphic design" }].filter(
-    (f) => projects.some((p) => inCategory(p, f.slug)),
-  );
+  // Only offer services that have work to show.
+  const filters = services
+    .filter((s) => projects.some((p) => inCategory(p, s.slug)))
+    .map((s) => ({ slug: s.slug, label: s.shortName }));
   return (
     <>
       <PageHero
