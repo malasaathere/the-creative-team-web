@@ -1,4 +1,4 @@
-import type { Project, WorkCategory } from "./types";
+import type { Project, ServiceSlug } from "./types";
 
 const placeholderBody = [
   "[The challenge: what the client needed and why.]",
@@ -110,13 +110,13 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
-/** True when the project belongs under a work-page filter. */
+/** True when the project belongs under a service. */
 export function inCategory(p: Project, category: string) {
-  return p.service === category || !!p.alsoIn?.includes(category as WorkCategory);
+  return p.service === category || !!p.alsoIn?.includes(category as ServiceSlug);
 }
 
 export function projectsForService(service: string) {
-  return projects.filter((p) => p.service === service);
+  return projects.filter((p) => inCategory(p, service));
 }
 
 export function nextProject(slug: string) {

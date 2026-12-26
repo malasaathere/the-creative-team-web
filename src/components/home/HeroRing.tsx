@@ -4,7 +4,7 @@ import { crafts, heroPortrait } from "@/content/home";
 import { asset, vars } from "@/lib/utils";
 
 /**
- * The photographer with the eight services orbiting her as glass cards.
+ * The photographer with the nine services orbiting her as glass cards.
  * Pure CSS 3D (see "Home page" in globals.css): pauses on hover, and stands
  * still when the visitor asks for reduced motion.
  */

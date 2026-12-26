@@ -33,7 +33,7 @@ export default function AboutPage() {
             </p>
             <div className="grid gap-6 text-[17px] leading-relaxed text-soft md:grid-cols-2">
               <p data-reveal>
-                So we became one studio. Photography, film, motion, web, events, marketing and branding now sit under one roof, with one
+                So we became one studio. Photography, film, graphic design, motion, web, events, marketing and branding now sit under one roof, with one
                 brief, one plan and one line running through everything we make.
               </p>
               <p data-reveal style={vars({ "--i": 1 })}>
@@ -79,7 +79,7 @@ export default function AboutPage() {
         <SectionHeader
           eyebrow="The team"
           title="The people behind the work"
-          body="A small crew with eight crafts. Every project gets a lead who stays with it from first call to final file."
+          body="A small crew with nine crafts. Every project gets a lead who stays with it from first call to final file."
         />
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
           {team.map((m, i) => (

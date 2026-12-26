@@ -11,10 +11,10 @@ const bySlug = Object.fromEntries(crafts.map((c) => [c.slug, c])) as Record<Serv
 
 /** Desktop staircase: [service, tile height]. On phones the tiles become an even two-column grid. */
 const columns: [ServiceSlug, number][][] = [
-  [["photography", 300]],
+  [["photography", 270], ["graphic-design", 170]],
   [["videography", 270], ["social-media", 210]],
   [["motion-graphics", 380], ["websites", 240]],
-  [["event-management", 450]],
+  [["event-management", 416]],
   [["digital-marketing", 400], ["branding", 444]],
 ];
 
@@ -32,6 +32,8 @@ export function Crafts() {
       style={vars({ "--h": `${h}px` })}
       className={cn(
         "relative block h-55 overflow-hidden rounded-[22px] bg-card transition-opacity duration-300 lg:h-(--h)",
+        // Nine tiles in two columns on phones: the last one fills its row.
+        slug === "branding" && "max-lg:col-span-2",
         over && over !== slug && "opacity-20",
       )}
     >
@@ -43,7 +45,7 @@ export function Crafts() {
     <div className="relative">
       <div className="mb-7 lg:absolute lg:top-0 lg:left-0 lg:z-10 lg:mb-0 lg:w-[38%]">
         <h2 className="text-[clamp(36px,5vw,68px)] leading-[1.02] font-semibold tracking-[-0.04em]">
-          Eight crafts.
+          Nine crafts.
           <br />
           <span className="text-[#858C9A]">One team.</span>
         </h2>

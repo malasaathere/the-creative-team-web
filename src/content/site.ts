@@ -46,7 +46,7 @@ export const behindTheWork: MediaRef[] = [
 export const stats: Stat[] = [
   { value: null, suffix: "+", label: "Projects delivered" },
   { value: null, suffix: "+", label: "Brands we work with" },
-  { value: 8, label: "Crafts under one roof" },
+  { value: 9, label: "Crafts under one roof" },
   { value: null, label: "Years creating together" },
 ];
 

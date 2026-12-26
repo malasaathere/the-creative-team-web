@@ -9,7 +9,7 @@ import { services } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Packages",
-  description: "Three packages for each of our eight services, with starting prices in LKR.",
+  description: "Three packages for each of our nine services, with starting prices in LKR.",
 };
 
 const faqs = [

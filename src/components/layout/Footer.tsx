@@ -43,7 +43,7 @@ export function Footer() {
               <span className="text-[#858C9A]">Every angle.</span>
             </p>
             <p className="mt-4.5 max-w-[340px] text-base leading-relaxed text-muted">
-              Photo, film, design, web, events and marketing under one roof.
+              Photo, film, graphic design, web, events and marketing under one roof.
             </p>
           </div>
           <nav aria-label="Studio" className="grid grid-cols-2 gap-x-10 font-medium">

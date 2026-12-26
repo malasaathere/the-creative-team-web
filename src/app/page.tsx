@@ -29,9 +29,9 @@ export default function Home() {
               </span>
             </span>
           </h1>
-          <p className="fade-up mt-6 max-w-[520px] text-lg leading-relaxed text-muted" style={vars({ "--delay": "0.3s" })}>
-            Photography, film, motion, web, events, marketing and branding, made by one team from first idea to final
-            post.
+          <p className="fade-up mt-6 max-w-[580px] text-lg leading-relaxed text-muted" style={vars({ "--delay": "0.3s" })}>
+            Photography, film, graphic design, motion, web, events, marketing and branding, made by one team from first
+            idea to final post.
           </p>
           <div className="fade-up mt-7 flex flex-wrap justify-center gap-3" style={vars({ "--delay": "0.4s" })}>
             <PillLink href="/contact" size="lg">
@@ -121,7 +121,7 @@ function HeroNotes() {
           <br />
           Every angle.
         </p>
-        <p className="mt-2 text-sm text-muted">Eight crafts working as one studio.</p>
+        <p className="mt-2 text-sm text-muted">Nine crafts working as one studio.</p>
       </div>
       <div className={`${card} top-[468px] right-11 w-[206px] rotate-7`}>
         <div className="mb-4.5 flex">

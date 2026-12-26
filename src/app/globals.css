@@ -257,7 +257,7 @@ html.lenis body {
   width: 196px;
   height: 116px;
   transform-style: preserve-3d;
-  transform: rotateY(calc(var(--i) * 45deg)) translateZ(430px);
+  transform: rotateY(calc(var(--i) * 40deg)) translateZ(430px);
 }
 .ring-face {
   position: absolute;
