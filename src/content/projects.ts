@@ -1,4 +1,4 @@
-import type { Project } from "./types";
+import type { Project, WorkCategory } from "./types";
 
 const placeholderBody = [
   "[The challenge: what the client needed and why.]",
@@ -32,7 +32,8 @@ export const projects: Project[] = [
     title: "Stationery system",
     client: "The crentive Team",
     service: "branding",
-    discipline: "Branding · Print",
+    alsoIn: ["graphic-design"],
+    discipline: "Graphic design · Print",
     year: "2026",
     summary: "Letterheads, envelopes and cards in deep navy and electric blue.",
     body: placeholderBody,
@@ -62,7 +63,8 @@ export const projects: Project[] = [
     title: "Studio merch",
     client: "The crentive Team",
     service: "branding",
-    discipline: "Branding · Merchandise",
+    alsoIn: ["graphic-design"],
+    discipline: "Graphic design · Merchandise",
     year: "2026",
     summary: "Totes, tees and stickers carrying the en. line.",
     body: placeholderBody,
@@ -106,6 +108,11 @@ export const projects: Project[] = [
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
+}
+
+/** True when the project belongs under a work-page filter. */
+export function inCategory(p: Project, category: string) {
+  return p.service === category || !!p.alsoIn?.includes(category as WorkCategory);
 }
 
 export function projectsForService(service: string) {

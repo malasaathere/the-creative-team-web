@@ -18,6 +18,9 @@ export type ServiceSlug =
   | "social-media"
   | "branding";
 
+/** Work-page filters: every service, plus crafts that don't have a service page of their own. */
+export type WorkCategory = ServiceSlug | "graphic-design";
+
 export type Tone = "design" | "photo" | "video" | "web" | "social";
 
 /** An image on disk under /public. Leave `src` out to show a branded placeholder. */
@@ -66,6 +69,8 @@ export type Project = {
   title: string;
   client?: string;
   service: ServiceSlug;
+  /** Other work-page filters this project also shows under. */
+  alsoIn?: WorkCategory[];
   discipline: string;
   year: string;
   summary: string;
