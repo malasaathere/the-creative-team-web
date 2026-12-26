@@ -338,7 +338,7 @@ html.lenis body {
    Intro (see components/motion/Intro.tsx)
    0.0 grid  0.35 "en." is written  1.5 opens into the word
    2.75 blue flood  3.2 clears in squares  4.0 done
-   `intro` is on <html> only while it plays, so page entrances wait for it.
+   `intro` is on <html> only while it plays, so page entrances run behind it.
 ------------------------------------------------------------------- */
 .intro-stage {
   display: none;
@@ -394,16 +394,12 @@ html.lenis body {
   stroke-dasharray: 1 2;
   animation: intro-write 0.85s cubic-bezier(0.6, 0, 0.25, 1) 0.35s both;
 }
-/* The mark is bolder than the word: it slims down while the camera moves */
-.intro-mark {
-  animation: intro-fade 0.35s linear 1.7s both;
-}
-.intro-en {
-  animation: intro-show 0.01s linear 1.5s both;
+.intro-written {
+  animation: intro-show 0.01s linear 1.45s both;
 }
 .intro-letter {
   animation: intro-rise 0.65s var(--ease-expo) both;
-  animation-delay: calc(1.68s + var(--i) * 0.08s);
+  animation-delay: calc(1.72s + var(--i) * 0.08s);
 }
 .intro-dot {
   transform-box: fill-box;
@@ -438,15 +434,15 @@ html.lenis body {
   animation-delay: calc(3.22s + var(--i) * 0.035s);
 }
 
-/* The page's own entrance starts as the blue clears */
+/* The page settles behind the blue, so every square that clears opens onto the finished page */
 .intro .rise {
-  animation-delay: calc(var(--i, 0) * 0.08s + 3.3s);
+  animation-delay: calc(var(--i, 0) * 0.08s + 1.5s);
 }
 .intro .fade-up {
-  animation-delay: calc(var(--delay, 0.5s) + 3.2s);
+  animation-delay: calc(var(--delay, 0.5s) + 1.2s);
 }
 .intro .dot-drop {
-  animation-delay: 3.9s;
+  animation-delay: 1.8s;
 }
 
 @keyframes intro-end {
@@ -466,11 +462,6 @@ html.lenis body {
 }
 @keyframes intro-show {
   from {
-    opacity: 0;
-  }
-}
-@keyframes intro-fade {
-  to {
     opacity: 0;
   }
 }
