@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Project } from "@/content/types";
+import { inCategory } from "@/content/projects";
 import { cn } from "@/lib/utils";
 import { ProjectCard } from "../ui/Cards";
 
@@ -36,14 +37,14 @@ export function WorkGridView({
   active?: string;
   onSelect?: (slug: string) => void;
 }) {
-  const shown = active === "all" ? projects : projects.filter((p) => p.service === active);
+  const shown = active === "all" ? projects : projects.filter((p) => inCategory(p, active));
   const all = [{ slug: "all", label: "All work" }, ...filters];
 
   return (
     <div>
       <div role="group" aria-label="Filter by service" className="mb-12 flex flex-wrap gap-2">
         {all.map((f) => {
-          const count = f.slug === "all" ? projects.length : projects.filter((p) => p.service === f.slug).length;
+          const count = f.slug === "all" ? projects.length : projects.filter((p) => inCategory(p, f.slug)).length;
           return (
             <button
               key={f.slug}
