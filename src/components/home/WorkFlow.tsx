@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { crafts } from "@/content/home";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,7 @@ const scale = [1, 0.82, 0.64, 0.5, 0.4];
 
 /** "Work we love looking at": one card per service, picked with chips, arrows or by clicking a card. */
 export function WorkFlow() {
+  const router = useRouter();
   const [at, setAt] = useState(0);
   const current = crafts[at];
 
@@ -46,7 +48,8 @@ export function WorkFlow() {
                 type="button"
                 tabIndex={-1}
                 aria-hidden="true"
-                onClick={() => setAt(i)}
+                data-cursor={d === 0 ? "View" : d > 0 ? "Next" : "Back"}
+                onClick={() => (d === 0 ? router.push(c.work.href) : setAt(i))}
                 className="absolute top-1/2 left-1/2 -mt-[235px] -ml-[185px] h-[470px] w-[370px] overflow-hidden rounded-[26px] shadow-[0_30px_60px_rgb(16_24_40/0.2)] transition-[transform,opacity] duration-700 ease-(--ease-expo)"
                 style={{
                   transform: `translateX(${Math.sign(d) * shift[a]}px) scale(${scale[a]})`,

@@ -27,6 +27,7 @@ export function HeroRing() {
               <Link
                 href={`/services/${c.slug}`}
                 tabIndex={-1}
+                data-cursor="Explore"
                 className="ring-face flex items-center gap-3 border border-white bg-surface/93 p-2.5 text-[15px] leading-tight font-semibold shadow-[0_18px_40px_rgb(16_24_40/0.14)]"
               >
                 <Image

@@ -50,7 +50,7 @@ export function ServiceRows({ services }: { services: Service[] }) {
                 Explore <Arrow />
               </span>
             </span>
-            <span className="relative block h-48 overflow-hidden rounded-media bg-card lg:h-40">
+            <span data-cursor="Explore" className="relative block h-48 overflow-hidden rounded-media bg-card lg:h-40">
               <Media
                 media={s.offerings[0].media}
                 imgClassName="transition-transform duration-700 ease-(--ease-expo) group-hover:scale-105"

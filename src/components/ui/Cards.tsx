@@ -60,8 +60,8 @@ export function ProjectCard({
   const tone = service ? toneHex[service.tone] : "#0078FF";
   return (
     <article className={cn("group", className)} data-reveal style={vars({ "--i": index })}>
-      <Link href={`/work/${project.slug}`} className="block" data-cursor="View">
-        <div className={cn("relative overflow-hidden rounded-card bg-card", mediaClassName)}>
+      <Link href={`/work/${project.slug}`} className="block">
+        <div data-cursor="View" className={cn("relative overflow-hidden rounded-card bg-card", mediaClassName)}>
           <div className="absolute inset-0 transition-transform duration-700 ease-(--ease-expo) group-hover:scale-[1.04]">
             <Media media={project.cover} tone={tone} sizes={sizes} />
           </div>
@@ -84,15 +84,12 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
   return (
     <article className="group" data-reveal style={vars({ "--i": index })}>
       <Link href={`/shop/${product.slug}`} className="block">
-        <div className="relative aspect-4/5 overflow-hidden rounded-media bg-card">
+        <div data-cursor="View" className="relative aspect-4/5 overflow-hidden rounded-media bg-card">
           <div className="absolute inset-0 transition-transform duration-700 ease-(--ease-expo) group-hover:scale-[1.04]">
             <Media media={product.images[0]} sizes="(min-width: 1024px) 25vw, 70vw" />
           </div>
           <span className="absolute top-3 left-3 rounded-full bg-surface/90 px-2.5 py-1 text-xs font-semibold">
             {product.type === "DIGITAL" ? "Digital" : "Physical"}
-          </span>
-          <span className="absolute inset-x-3 bottom-3 translate-y-3 rounded-full bg-text py-3 text-center text-sm font-semibold text-bg opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            View product
           </span>
         </div>
         <div className="flex flex-col justify-between gap-x-3 gap-y-0.5 px-1 pt-3.5 text-[15px] sm:flex-row">
