@@ -9,11 +9,14 @@
  */
 
 export type ServiceSlug =
-  | "graphic-design"
   | "photography"
   | "videography"
-  | "web-development"
-  | "social-media";
+  | "motion-graphics"
+  | "websites"
+  | "event-management"
+  | "digital-marketing"
+  | "social-media"
+  | "branding";
 
 export type Tone = "design" | "photo" | "video" | "web" | "social";
 
@@ -46,12 +49,10 @@ export type Service = {
   number: string;
   name: string;
   shortName: string;
+  /** Tints the placeholder shown until a photo is added. */
   tone: Tone;
-  /** Lighter version of the tone, for small text on navy. */
-  toneText: string;
   summary: string;
   tags: string[];
-  icon: "pen" | "camera" | "play" | "browser" | "growth";
   bookLabel: string;
   offeringsHeading: { eyebrow: string; title: string; body: string };
   offerings: Offering[];
@@ -71,7 +72,6 @@ export type Project = {
   body: string[];
   cover: MediaRef;
   gallery: MediaRef[];
-  featured?: boolean;
 };
 
 export type Product = {
@@ -85,7 +85,7 @@ export type Product = {
   images: MediaRef[];
 };
 
-export type Testimonial = { quote: string; name: string; company: string };
+export type Testimonial = { quote: string; name: string; role: string };
 export type Award = { kind: string; title: string; year: string; media: MediaRef };
 export type Stat = { value: number | null; suffix?: string; label: string };
 export type TeamMember = { name: string; role: string; photo: MediaRef };

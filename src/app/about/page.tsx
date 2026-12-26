@@ -5,7 +5,7 @@ import { Media } from "@/components/ui/Media";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, Eyebrow, SectionHeader } from "@/components/ui/Section";
 import { awards, behindTheWork, site, stats, team, values } from "@/content/site";
-import { toneWash, vars } from "@/lib/utils";
+import { vars } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About",
@@ -18,7 +18,6 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About the studio"
         title={"One team.\nEvery angle"}
-        background={toneWash("web")}
         intro={site.description}
         media={behindTheWork[1]}
       />
@@ -34,7 +33,7 @@ export default function AboutPage() {
             </p>
             <div className="grid gap-6 text-[17px] leading-relaxed text-soft md:grid-cols-2">
               <p data-reveal>
-                So we became one studio. Design, photography, film, web and social now sit under one roof, with one
+                So we became one studio. Photography, film, motion, web, events, marketing and branding now sit under one roof, with one
                 brief, one plan and one line running through everything we make.
               </p>
               <p data-reveal style={vars({ "--i": 1 })}>
@@ -55,7 +54,7 @@ export default function AboutPage() {
               key={v.title}
               data-reveal
               style={vars({ "--i": i })}
-              className="lift relative overflow-hidden rounded-card border border-white/8 bg-surface p-8 sm:p-10"
+              className="lift relative overflow-hidden rounded-card border border-line bg-surface p-8 sm:p-10"
             >
               <div
                 aria-hidden="true"
@@ -80,7 +79,7 @@ export default function AboutPage() {
         <SectionHeader
           eyebrow="The team"
           title="The people behind the work"
-          body="A small crew with five crafts. Every project gets a lead who stays with it from first call to final file."
+          body="A small crew with eight crafts. Every project gets a lead who stays with it from first call to final file."
         />
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
           {team.map((m, i) => (

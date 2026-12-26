@@ -2,24 +2,15 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "white" | "blue" | "outline" | "dark";
-
-const styles: Record<Variant, { pill: string; dot: string; arrow: string }> = {
-  white: { pill: "bg-white text-bg", dot: "bg-blue", arrow: "#FFFFFF" },
-  blue: { pill: "bg-blue text-white", dot: "bg-white", arrow: "#0078FF" },
-  dark: { pill: "bg-bg text-white", dot: "bg-white", arrow: "#05070D" },
-  outline: { pill: "border border-white/40 text-white", dot: "", arrow: "" },
-};
-
-export function Arrow({ color = "currentColor", size = 14 }: { color?: string; size?: number }) {
+export function Arrow({ size = 14 }: { size?: number }) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke={color}
-      strokeWidth="2.4"
+      stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -29,54 +20,31 @@ export function Arrow({ color = "currentColor", size = 14 }: { color?: string; s
   );
 }
 
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5 disabled:opacity-60";
+
+/** Shared pill styles. Colours come from the tokens, so they flip inside `.on-dark`. */
+export function pillClass({ variant = "solid", size = "md" }: { variant?: "solid" | "outline"; size?: "md" | "lg" } = {}) {
+  return cn(
+    base,
+    size === "lg" ? "min-h-13 px-7 text-base" : "min-h-11.5 px-5.5 text-[15px]",
+    variant === "solid" ? "bg-text text-bg" : "border border-line-strong text-text hover:bg-text/5",
+  );
+}
+
 type Props = Omit<ComponentProps<typeof Link>, "className"> & {
-  variant?: Variant;
+  variant?: "solid" | "outline";
   size?: "md" | "lg";
+  /** Adds the small diagonal arrow after the label. */
+  arrow?: boolean;
   className?: string;
-  /** Overrides the dot colour (e.g. a service tone). */
-  dotColor?: string;
 };
 
-/** Pill button with the round arrow on the right, as in the mockups. */
-export function PillLink({ variant = "white", size = "md", className, dotColor, children, ...rest }: Props) {
-  const s = styles[variant];
-  const lg = size === "lg";
-  if (variant === "outline") {
-    return (
-      <Link
-        {...rest}
-        className={cn(
-          "inline-flex items-center rounded-full font-semibold transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-white/10",
-          lg ? "px-6.5 py-4 text-[17px]" : "px-5 py-3 text-[15px]",
-          s.pill,
-          className,
-        )}
-      >
-        {children}
-      </Link>
-    );
-  }
+export function PillLink({ variant, size, arrow, className, children, ...rest }: Props) {
   return (
-    <Link
-      {...rest}
-      className={cn(
-        "group/pill inline-flex items-center gap-3 rounded-full font-semibold transition-transform duration-300 hover:-translate-y-0.5",
-        lg ? "py-2.25 pr-2.25 pl-6.5 text-[17px]" : "py-1.75 pr-1.75 pl-5 text-[15px]",
-        s.pill,
-        className,
-      )}
-    >
+    <Link {...rest} className={cn(pillClass({ variant, size }), className)}>
       {children}
-      <span
-        className={cn(
-          "inline-flex items-center justify-center rounded-full transition-transform duration-300 group-hover/pill:rotate-45",
-          lg ? "size-10" : "size-8",
-          s.dot,
-        )}
-        style={dotColor ? { background: dotColor } : undefined}
-      >
-        <Arrow color={dotColor ? "#05070D" : s.arrow} size={lg ? 16 : 14} />
-      </span>
+      {arrow ? <Arrow /> : null}
     </Link>
   );
 }

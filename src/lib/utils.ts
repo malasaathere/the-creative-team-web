@@ -20,19 +20,6 @@ export const toneHex: Record<Tone, string> = {
   social: "#00C2FF",
 };
 
-/** Hero-card colour wash for a tone, as in the Photography mockup. */
-export function toneWash(tone: Tone, corner: "bl" | "tr" = "bl") {
-  const hex = toneHex[tone];
-  const at = corner === "bl" ? "0% 100%" : "100% 0%";
-  return `radial-gradient(110% 100% at ${at}, ${hex} 0%, color-mix(in oklab, ${hex} 38%, #070B18) 40%, #070B18 80%)`;
-}
-
-/** Hex to rgba string, for glows. */
-export function alpha(hex: string, a: number) {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
-}
-
 /** Inline CSS custom properties, typed for React's style prop. */
 export function vars(v: Record<`--${string}`, string | number>) {
   return v as React.CSSProperties;

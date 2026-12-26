@@ -31,7 +31,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
     <>
       <Container className="pt-28 lg:pt-32">
         <nav aria-label="Breadcrumb" className="mb-8 flex gap-2.5 text-sm text-muted">
-          <Link href="/shop" className="hover:text-white">
+          <Link href="/shop" className="hover:text-blue-light">
             Shop
           </Link>
           <span aria-hidden="true">/</span>
@@ -44,20 +44,20 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
             {p.images.map((m, i) => (
               <div key={i} className="relative aspect-4/5 overflow-hidden rounded-card bg-card" data-reveal="clip">
                 <div className="absolute inset-0">
-                  <Media media={m} priority={i === 0} sizes="(min-width: 1024px) 55vw, 100vw" />
+                  <Media media={m} preload={i === 0} sizes="(min-width: 1024px) 55vw, 100vw" />
                 </div>
               </div>
             ))}
           </div>
           <div className="flex h-fit flex-col gap-6 lg:sticky lg:top-28">
             <Eyebrow className="mb-0">{digital ? "Digital download" : "Physical product"}</Eyebrow>
-            <h1 className="text-[clamp(40px,5vw,64px)] leading-[1] font-extrabold tracking-[-0.04em]">{p.name}</h1>
+            <h1 className="text-[clamp(40px,5vw,64px)] leading-[1] font-semibold tracking-[-0.04em]">{p.name}</h1>
             <p className="font-display text-3xl font-bold">
               <span className="mr-1.5 font-sans text-base font-medium text-muted">LKR</span>
               {formatLKR(p.price, "[0,000]")}
             </p>
             <p className="text-[17px] leading-relaxed text-soft">{p.description}</p>
-            <ul className="flex flex-col gap-3 border-y border-white/10 py-6 text-[15px] text-soft">
+            <ul className="flex flex-col gap-3 border-y border-line py-6 text-[15px] text-soft">
               {p.details.map((d) => (
                 <li key={d} className="flex gap-2.5">
                   <span aria-hidden="true" className="text-blue-light">

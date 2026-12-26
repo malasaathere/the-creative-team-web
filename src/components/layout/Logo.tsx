@@ -12,17 +12,17 @@ export function Logo({ className, height = 30 }: { className?: string; height?: 
       <Image
         src={site.logo}
         alt="crentive"
-        width={height * 4.2}
+        width={Math.round(height * 5.54)}
         height={height}
         className={cn("w-auto", className)}
         style={{ height }}
-        priority
+        preload
       />
     );
   }
   return (
     <span
-      className={cn("font-display leading-none font-extrabold tracking-[-0.05em] text-white", className)}
+      className={cn("font-display leading-none font-extrabold tracking-[-0.05em] text-text", className)}
       style={{ fontSize: height }}
     >
       crentive<span className="text-blue">.</span>

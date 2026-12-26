@@ -22,6 +22,16 @@ const jakarta = localFont({
   display: "swap",
 });
 
+// Italic serif, used only inside the wedding-site mockup on the home page.
+const newsreader = localFont({
+  src: "../fonts/newsreader-latin-wght-italic.woff2",
+  variable: "--font-newsreader",
+  weight: "200 800",
+  style: "italic",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -37,18 +47,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070D",
-  colorScheme: "dark",
+  themeColor: "#FBFBFC",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         {/* Lets CSS hide scroll-reveal content only when JS can reveal it again. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="grain">
+      <body id="top">
         <Header />
         <main id="main">{children}</main>
         <Footer />

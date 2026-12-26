@@ -52,7 +52,7 @@ export function WorkGridView({
               onClick={() => onSelect?.(f.slug)}
               className={cn(
                 "rounded-full px-4.5 py-2.5 text-sm transition-colors",
-                active === f.slug ? "bg-white font-semibold text-bg" : "border border-line-strong hover:bg-white/10",
+                active === f.slug ? "bg-text font-semibold text-bg" : "border border-line-strong hover:bg-text/5",
               )}
             >
               {f.label} <span className="ml-1 opacity-60">{count}</span>

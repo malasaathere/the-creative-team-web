@@ -8,7 +8,7 @@ export const products: Product[] = [
     price: null,
     description: "A heavy cotton tote in black, printed with the en. line in white.",
     details: ["[Size]", "[Material]", "Ships island-wide or pick up from the studio"],
-    images: [{ alt: "crentive tote bag", placeholder: "Tote bag" }],
+    images: [{ src: "/images/brand/tote.jpg", alt: "crentive tote bag" }],
   },
   {
     slug: "art-print",
@@ -17,7 +17,7 @@ export const products: Product[] = [
     price: null,
     description: "[A limited print from one of our shoots.]",
     details: ["[Paper and size]", "[Edition size]", "Ships rolled in a tube"],
-    images: [{ alt: "Mountain art print", placeholder: "Art print", position: "63% 50%" }],
+    images: [{ src: "/images/brand/mountain.jpg", alt: "Mountain art print", position: "63% 50%" }],
   },
   {
     slug: "social-template-pack",
@@ -35,7 +35,7 @@ export const products: Product[] = [
     price: null,
     description: "Business card, letterhead and invoice templates to get a new business looking sharp.",
     details: ["Print-ready files", "Editable source files", "Instant download after payment is confirmed"],
-    images: [{ alt: "Brand starter kit stationery", placeholder: "Starter kit" }],
+    images: [{ src: "/images/brand/stationery.jpg", alt: "Brand starter kit stationery" }],
   },
 ];
 

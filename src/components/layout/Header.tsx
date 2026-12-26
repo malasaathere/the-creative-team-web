@@ -9,7 +9,7 @@ import { PillLink } from "../ui/PillLink";
 import { Logo } from "./Logo";
 
 /**
- * Fixed header: logo, five links, "Book a call". Hides when scrolling down,
+ * Fixed header: logo, five links, "Book a session". Hides when scrolling down,
  * returns when scrolling up. On phones the menu opens full screen with the
  * links rising one by one.
  */
@@ -50,65 +50,64 @@ export function Header() {
     <>
       <a
         href="#main"
-        className="fixed top-3 left-3 z-[80] -translate-y-20 rounded-full bg-white px-4 py-2 text-sm font-semibold text-bg focus:translate-y-0"
+        className="fixed top-3 left-3 z-[80] -translate-y-20 rounded-full bg-text px-4 py-2 text-sm font-semibold text-bg focus:translate-y-0"
       >
         Skip to content
       </a>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-(--ease-expo)",
+          "fixed inset-x-0 top-0 z-50 transition-[transform,background-color] duration-500 ease-(--ease-expo)",
           hidden && !open ? "-translate-y-full" : "translate-y-0",
+          scrolled && !open && "bg-bg/85 backdrop-blur-xl",
         )}
       >
         <div
           className={cn(
-            "mx-2 mt-2 flex items-center justify-between gap-6 rounded-full px-4 py-3 transition-[background-color,backdrop-filter] duration-500 sm:mx-4 sm:mt-4 sm:px-6 lg:px-8 lg:py-4",
-            scrolled && !open ? "bg-bg/70 backdrop-blur-xl" : "bg-transparent",
+            "mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3 transition-[padding] duration-500 sm:px-6 lg:px-10 lg:py-5",
+            scrolled && !open && "lg:py-3",
           )}
         >
-          <Link href="/" aria-label={`${site.name} home`} className="relative z-10 inline-flex">
-            <Logo height={26} />
+          <Link href="/" aria-label={`${site.name} home`} className="relative z-10 inline-flex min-h-11 items-center lg:flex-1">
+            <Logo height={27} />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-9 text-[15px] font-medium lg:flex">
+          <nav aria-label="Main" className="hidden rounded-full border border-line bg-surface px-2.5 text-[15px] font-medium lg:flex">
             {mainNav.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 aria-current={isActive(l.href) ? "page" : undefined}
-                className={cn(
-                  "relative py-1 transition-colors hover:text-white",
-                  isActive(l.href) ? "text-blue-light" : "text-text",
-                  "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100",
-                )}
+                className={cn("px-4 py-3 transition-colors hover:text-blue-light", isActive(l.href) && "text-blue-light")}
               >
                 {l.label}
               </Link>
             ))}
           </nav>
 
-          <div className="relative z-10 flex items-center gap-3">
-            <span className="hidden min-[360px]:block">
-              <PillLink href="/book">Book a call</PillLink>
+          <div className="relative z-10 flex items-center justify-end gap-3 lg:flex-1">
+            <span className="hidden min-[400px]:block">
+              <PillLink href="/book" arrow>
+                Book a session
+              </PillLink>
             </span>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="flex size-11 items-center justify-center rounded-full bg-white/10 backdrop-blur lg:hidden"
+              className="flex size-11 items-center justify-center rounded-full border border-line bg-surface lg:hidden"
             >
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
               <span aria-hidden="true" className="relative block h-3 w-5">
                 <span
                   className={cn(
-                    "absolute left-0 h-0.5 w-5 rounded bg-white transition-transform duration-300",
+                    "absolute left-0 h-0.5 w-5 rounded bg-text transition-transform duration-300",
                     open ? "top-[5px] rotate-45" : "top-0",
                   )}
                 />
                 <span
                   className={cn(
-                    "absolute left-0 h-0.5 w-5 rounded bg-white transition-transform duration-300",
+                    "absolute left-0 h-0.5 w-5 rounded bg-text transition-transform duration-300",
                     open ? "top-[5px] -rotate-45" : "top-2.5",
                   )}
                 />
@@ -129,7 +128,7 @@ export function Header() {
         <div
           aria-hidden="true"
           className="absolute -bottom-40 -left-40 size-[520px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(0,120,255,0.35), transparent 65%)" }}
+          style={{ background: "radial-gradient(circle, rgba(0,120,255,0.16), transparent 65%)" }}
         />
         <nav aria-label="Mobile" className="relative flex flex-col gap-1">
           {[...mainNav, { label: "Contact", href: "/contact" }].map((l, i) => (
@@ -138,7 +137,7 @@ export function Header() {
                 href={l.href}
                 tabIndex={open ? 0 : -1}
                 className={cn(
-                  "block font-display text-[clamp(40px,12vw,64px)] leading-[1.05] font-bold tracking-[-0.04em] transition-transform duration-700 ease-(--ease-expo)",
+                  "block font-display text-[clamp(40px,12vw,64px)] leading-[1.15] font-semibold tracking-[-0.04em] transition-transform duration-700 ease-(--ease-expo)",
                   open ? "translate-y-0" : "translate-y-full",
                   isActive(l.href) && "text-blue-light",
                 )}
@@ -151,7 +150,7 @@ export function Header() {
         </nav>
         <div className="relative flex flex-col gap-6">
           <PillLink href="/book" size="lg" className="self-start" tabIndex={open ? 0 : -1}>
-            Book a call
+            Book a session
           </PillLink>
           <p className="text-sm text-muted">
             {site.contact.email} · {site.contact.phone}

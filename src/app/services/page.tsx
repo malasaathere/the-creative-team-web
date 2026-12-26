@@ -4,12 +4,12 @@ import { PageHero } from "@/components/ui/PageHero";
 import { PillLink } from "@/components/ui/PillLink";
 import { Container, SectionHeader } from "@/components/ui/Section";
 import { services } from "@/content/services";
-import { toneWash, vars } from "@/lib/utils";
+import { vars } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Graphic design, photography, videography and motion, web development and social media marketing from one studio.",
+    "Photography, videography, motion graphics, websites, events, digital and social media marketing, and branding from one studio.",
 };
 
 const process = [
@@ -24,12 +24,11 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="What we do"
-        title={"Five crafts.\nOne line"}
-        background={toneWash("design")}
+        title={"Eight crafts.\nOne team"}
         intro="From the first logo sketch to the last post of a campaign, every service is handled by the same team, so your brand never loses its voice between suppliers."
       >
         <PillLink href="/book" className="self-start">
-          Book a call
+          Book a session
         </PillLink>
       </PageHero>
 
@@ -41,7 +40,7 @@ export default function ServicesPage() {
         <SectionHeader eyebrow="How we work" title={"Same four steps,\nwhatever the project"} />
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {process.map((s, i) => (
-            <li key={s.title} data-reveal style={vars({ "--i": i })} className="border-t border-white/18 pt-6">
+            <li key={s.title} data-reveal style={vars({ "--i": i })} className="border-t border-line-strong pt-6">
               <p className="mb-3.5 font-display text-[40px] font-bold text-blue">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mb-2 font-sans text-[19px] font-semibold">{s.title}</h3>
               <p className="text-[15px] leading-normal text-muted">{s.body}</p>

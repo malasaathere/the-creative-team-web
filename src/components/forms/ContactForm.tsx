@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useActionState, useId } from "react";
 import { sendInquiry } from "@/app/contact/actions";
 import { cn } from "@/lib/utils";
+import { Arrow, pillClass } from "@/components/ui/PillLink";
 import { budgets, topics, type InquiryState } from "@/validators/inquiry";
 
 type Option = { value: string; label: string };
@@ -47,8 +48,8 @@ export function ContactForm({
 
   if (state.status === "success") {
     return (
-      <div role="status" className="flex flex-col items-start gap-5 rounded-card border border-white/10 bg-surface p-8 sm:p-10">
-        <span className="flex size-14 items-center justify-center rounded-full bg-blue text-2xl" aria-hidden="true">
+      <div role="status" className="flex flex-col items-start gap-5 rounded-card border border-line bg-surface p-8 sm:p-10">
+        <span className="flex size-14 items-center justify-center rounded-full bg-blue text-2xl text-white" aria-hidden="true">
           ✓
         </span>
         <h2 className="text-3xl font-bold tracking-[-0.03em]">Message sent.</h2>
@@ -67,7 +68,7 @@ export function ContactForm({
   return (
     <form action={action} noValidate className="flex flex-col gap-5">
       {state.status === "error" && state.message ? (
-        <p role="alert" className="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        <p role="alert" className="rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
           {state.message}
         </p>
       ) : null}
@@ -84,7 +85,7 @@ export function ContactForm({
                 defaultChecked={(v.topic ?? defaultTopic) === t.value}
                 className="peer sr-only"
               />
-              <span className="inline-block rounded-full border border-line-strong px-4 py-2.5 text-sm transition-colors peer-checked:border-white peer-checked:bg-white peer-checked:font-semibold peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-blue-light hover:bg-white/10">
+              <span className="inline-block rounded-full border border-line-strong px-4 py-2.5 text-sm transition-colors peer-checked:border-text peer-checked:bg-text peer-checked:font-semibold peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-blue-light hover:bg-text/5">
                 {t.label}
               </span>
             </label>
@@ -123,7 +124,7 @@ export function ContactForm({
         ) : null}
         {showDate ? (
           <Field label="Preferred date (optional)" htmlFor={`${id}-date`} error={err.date} errId={`${id}-date-err`}>
-            <input {...field("date")} type="date" defaultValue={v.date} className={cn(inputCls, "[color-scheme:dark]")} />
+            <input {...field("date")} type="date" defaultValue={v.date} className={cn(inputCls, "[color-scheme:light]")} />
           </Field>
         ) : (
           <Field label="Budget (optional)" htmlFor={`${id}-budget`} error={err.budget} errId={`${id}-budget-err`}>
@@ -155,14 +156,10 @@ export function ContactForm({
         <button
           type="submit"
           disabled={pending}
-          className="group/pill inline-flex items-center gap-3 rounded-full bg-white py-2.25 pr-2.25 pl-6.5 text-[17px] font-semibold text-bg transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-60"
+          className={pillClass({ size: "lg" })}
         >
           {pending ? "Sending…" : "Send message"}
-          <span className="inline-flex size-10 items-center justify-center rounded-full bg-blue transition-transform duration-300 group-hover/pill:rotate-45">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 17L17 7M9 7h8v8" />
-            </svg>
-          </span>
+          <Arrow size={16} />
         </button>
         <p className="text-sm text-muted">We reply within one working day.</p>
       </div>
@@ -171,7 +168,7 @@ export function ContactForm({
 }
 
 const inputCls =
-  "w-full rounded-2xl border border-white/12 bg-card px-4 py-3.5 text-[15px] text-text placeholder:text-muted/70 transition-colors hover:border-white/25 focus:border-blue-light focus:outline-none aria-invalid:border-red-400/70";
+  "w-full rounded-2xl border border-line-strong bg-surface px-4 py-3.5 text-[15px] text-text placeholder:text-muted transition-colors hover:border-muted focus:border-blue-light focus:outline-none aria-invalid:border-red-600";
 
 function Field({
   label,
@@ -193,7 +190,7 @@ function Field({
       </label>
       {children}
       {error ? (
-        <p id={errId} className="text-sm text-red-300">
+        <p id={errId} className="text-sm text-red-700">
           {error}
         </p>
       ) : null}

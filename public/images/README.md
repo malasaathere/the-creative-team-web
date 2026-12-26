@@ -8,10 +8,13 @@ set `src` on the matching entry, for example in `src/content/projects.ts`:
 
     cover: { src: "/images/work/crentive-rebrand.jpg", alt: "crentive 3D logo signage" },
 
+`placeholders/` holds AI-generated stand-ins, not studio work. Replace every one before launch.
+`brand/` holds the crentive brand mockups; they are small, so swap in larger exports when you can.
+
 Suggested layout:
 
     images/
-      hero/blue-cloth.jpg          home hero (heroMedia in site.ts)
+      hero/                         home hero portrait, transparent PNG or WebP (heroPortrait in home.ts)
       about/                        team photos, behind-the-work trio
       work/<project-slug>/          cover + gallery per project
       services/<service-slug>/      the three offering images per service

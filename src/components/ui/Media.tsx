@@ -9,15 +9,15 @@ type Props = {
   className?: string;
   imgClassName?: string;
   sizes?: string;
-  priority?: boolean;
+  preload?: boolean;
 };
 
 /**
  * Shows a real image when `media.src` is set, otherwise a branded
- * placeholder (navy with a soft tone glow and a label) so the layout is
+ * placeholder (pale grey with a soft tone glow and a label) so the layout is
  * complete before the photos arrive. Always fills its parent.
  */
-export function Media({ media, tone = "#0078FF", className, imgClassName, sizes = "100vw", priority }: Props) {
+export function Media({ media, tone = "#0078FF", className, imgClassName, sizes = "100vw", preload }: Props) {
   if (media.src) {
     return (
       <Image
@@ -25,7 +25,7 @@ export function Media({ media, tone = "#0078FF", className, imgClassName, sizes 
         alt={media.alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={preload}
         className={cn("object-cover", imgClassName, className)}
         style={media.position ? { objectPosition: media.position } : undefined}
       />
@@ -54,13 +54,13 @@ export function Media({ media, tone = "#0078FF", className, imgClassName, sizes 
         <path
           d="M-20 220 C 80 140, 160 260, 240 170 S 360 60, 420 120"
           fill="none"
-          stroke="white"
+          stroke="#0A0C10"
           strokeWidth="1.5"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
       {media.placeholder ? (
-        <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/30 px-3 py-1 text-xs text-white/70 backdrop-blur">
+        <span className="absolute bottom-4 left-4 rounded-full bg-surface/85 px-3 py-1 text-xs text-soft">
           [{media.placeholder}]
         </span>
       ) : null}

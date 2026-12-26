@@ -4,7 +4,6 @@ import { ProductCard } from "@/components/ui/Cards";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, Eyebrow } from "@/components/ui/Section";
 import { products } from "@/content/products";
-import { toneWash } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -25,7 +24,6 @@ export default function ShopPage() {
       <PageHero
         eyebrow="Shop"
         title={"Take a piece of\nthe studio home"}
-        background={toneWash("social")}
         intro="Prints, merch and ready-made templates, designed by the same team that builds brands."
       />
 
@@ -44,10 +42,10 @@ export default function ShopPage() {
       ))}
 
       <Container className="py-24">
-        <div className="grid gap-5 rounded-card border border-white/10 bg-surface p-8 sm:p-10 md:grid-cols-3" data-reveal>
+        <div className="grid gap-5 rounded-card border border-line bg-surface p-8 sm:p-10 md:grid-cols-3" data-reveal>
           {how.map((h, i) => (
             <div key={h.title}>
-              <p className="mb-2 font-display text-[32px] font-bold text-social">{String(i + 1).padStart(2, "0")}</p>
+              <p className="mb-2 font-display text-[32px] font-bold text-blue">{String(i + 1).padStart(2, "0")}</p>
               <h2 className="mb-1.5 font-sans text-lg font-semibold">{h.title}</h2>
               <p className="text-[15px] leading-normal text-muted">{h.body}</p>
             </div>

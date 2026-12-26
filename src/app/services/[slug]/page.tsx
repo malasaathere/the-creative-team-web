@@ -9,7 +9,7 @@ import { PillLink } from "@/components/ui/PillLink";
 import { Container, SectionHeader, Tag } from "@/components/ui/Section";
 import { projectsForService } from "@/content/projects";
 import { getService, nextService, services } from "@/content/services";
-import { cn, toneHex, toneWash, vars } from "@/lib/utils";
+import { cn, toneHex, vars } from "@/lib/utils";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -36,8 +36,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <PageHero
         eyebrow={`Service ${s.number}`}
         title={s.shortName}
-        dotColor={s.toneText}
-        background={toneWash(s.tone)}
         breadcrumb={[{ label: "Services", href: "/services" }, { label: s.shortName }]}
         intro={s.summary}
         media={s.offerings[0].media}
@@ -45,12 +43,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       >
         <div className="flex flex-wrap gap-2">
           {s.tags.map((t) => (
-            <Tag key={t} className="border-white/30">
+            <Tag key={t}>
               {t}
             </Tag>
           ))}
         </div>
-        <PillLink href={`/book?service=${s.slug}`} className="self-start" dotColor={tone}>
+        <PillLink href={`/book?service=${s.slug}`} className="self-start">
           {s.bookLabel}
         </PillLink>
       </PageHero>
@@ -59,7 +57,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <Container className="pt-28 pb-20">
         <SectionHeader
           eyebrow={s.offeringsHeading.eyebrow}
-          eyebrowColor={s.toneText}
           title={s.offeringsHeading.title}
           body={s.offeringsHeading.body}
         />
@@ -82,7 +79,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <Container className="py-16 lg:pb-20">
         <SectionHeader
           eyebrow="How it works"
-          eyebrowColor={s.toneText}
           title={`From first call to final ${s.slug === "photography" ? "gallery" : "files"}\nin four steps`}
         />
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -90,10 +86,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <li
               key={st.title}
               data-reveal
-              style={{ ...vars({ "--i": i }), borderColor: i === 0 ? tone : undefined }}
-              className={cn("pt-6", i === 0 ? "border-t-2" : "border-t border-white/18")}
+              style={{ ...vars({ "--i": i }), borderColor: i === 0 ? "#0078FF" : undefined }}
+              className={cn("pt-6", i === 0 ? "border-t-2" : "border-t border-line-strong")}
             >
-              <p className="mb-3.5 font-display text-[40px] font-bold" style={{ color: i === 0 ? tone : "#8A94A6" }}>
+              <p className="mb-3.5 font-display text-[40px] font-bold" style={{ color: i === 0 ? "#0078FF" : "#858C9A" }}>
                 {String(i + 1).padStart(2, "0")}
               </p>
               <h3 className="mb-2 font-sans text-[19px] font-semibold">{st.title}</h3>
@@ -105,10 +101,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       {/* PACKAGES */}
       <Container className="py-20">
-        <SectionHeader align="center" eyebrow={`${s.shortName} packages`} eyebrowColor={s.toneText} title="Choose your package" />
+        <SectionHeader align="center" eyebrow={`${s.shortName} packages`} title="Choose your package" />
         <div className="grid gap-5 md:grid-cols-3">
           {s.packages.map((p, i) => (
-            <PackageCard key={p.id} pkg={p} index={i} accent={tone} href={`/book?package=${p.id}`} />
+            <PackageCard key={p.id} pkg={p} index={i} href={`/book?package=${p.id}`} />
           ))}
         </div>
       </Container>
@@ -118,10 +114,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <Container className="py-20">
           <SectionHeader
             eyebrow="Recent work"
-            eyebrowColor={s.toneText}
             title={`${s.shortName} work`}
             action={
-              <Link href={`/work?service=${s.slug}`} className="text-[15px] font-semibold hover:text-white">
+              <Link href={`/work?service=${s.slug}`} className="text-[15px] font-semibold hover:text-blue-light">
                 See all {s.shortName.toLowerCase()} <span aria-hidden="true">→</span>
               </Link>
             }
@@ -144,7 +139,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   <Media media={p.cover} tone={tone} sizes="(min-width: 1024px) 50vw, 100vw" />
                 </div>
                 <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <span className="rounded-full bg-black/50 px-3 py-1.5 text-sm font-semibold backdrop-blur">{p.title}</span>
+                  <span className="rounded-full bg-surface/90 px-3 py-1.5 text-sm font-semibold">{p.title}</span>
                 </span>
               </Link>
             ))}
@@ -158,14 +153,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="px-2 pt-10 sm:px-4">
         <Link
           href={`/services/${next.slug}`}
-          className="group flex flex-wrap items-center justify-between gap-6 rounded-[24px] p-8 sm:rounded-hero sm:p-14"
-          style={{ background: toneWash(next.tone, "tr") }}
+          className="on-dark group flex flex-wrap items-center justify-between gap-6 rounded-[24px] bg-bg p-8 sm:rounded-hero sm:p-14"
         >
           <span>
-            <span className="mb-3 block text-[13px] tracking-[0.14em] text-white/75 uppercase">
+            <span className="mb-3 block text-sm font-semibold text-blue-light">
               Next service · {next.number}
             </span>
-            <span className="font-display text-[clamp(36px,5vw,72px)] leading-none font-extrabold tracking-[-0.04em]">
+            <span className="font-display text-[clamp(36px,5vw,72px)] leading-none font-semibold tracking-[-0.04em]">
               {next.shortName}
             </span>
           </span>

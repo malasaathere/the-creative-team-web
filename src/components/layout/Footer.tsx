@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
-import { vars } from "@/lib/utils";
+import { Wordmark } from "./Wordmark";
 
 const studio = [
   { label: "Work", href: "/work" },
@@ -11,88 +11,118 @@ const studio = [
   { label: "Contact", href: "/contact" },
 ];
 
-/** Four columns, then the giant wordmark rising letter by letter. */
+const icons: Record<string, React.ReactNode> = {
+  Instagram: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="4.5" />
+      <circle cx="12" cy="12" r="3.6" />
+      <path d="M16.6 7.4h.01" />
+    </>
+  ),
+  TikTok: <path d="M13.5 4v11.2a3.6 3.6 0 1 1-3.6-3.6M13.5 4c.3 2.8 2.2 4.6 5 4.8" />,
+};
+
+const round =
+  "inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface/80 transition-transform duration-300 hover:-translate-y-0.5";
+
+/**
+ * Footer over the giant outlined wordmark. On desktop the services row is
+ * placed so the letters hang from its lower line at any window width.
+ */
 export function Footer() {
-  const word = "crentive";
   return (
-    <footer className="relative z-[2] mx-auto max-w-[1360px] overflow-hidden px-4 pt-24 pb-10 sm:px-6 lg:px-10">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-12 pb-16 md:grid-cols-4 md:gap-8 md:pb-20">
-        <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
-          <p className="font-display text-[22px] leading-tight font-bold">
-            Ideas move further<span className="text-blue">.</span>
-          </p>
-          <p className="text-sm text-muted">{site.slogans.team}</p>
+    <footer className="relative mt-24 overflow-hidden border-t border-line pb-[26vw] lg:pb-0">
+      <div aria-hidden="true" className="blueprint absolute inset-0" />
+      <Wordmark className="absolute inset-x-0 bottom-5.5" />
+      <div className="relative mx-auto max-w-[1360px] px-4 pt-21 pb-7.5 sm:px-6 lg:px-10">
+        <div className="flex flex-wrap items-start justify-between gap-10">
+          <div>
+            <p className="font-display text-[clamp(32px,3.4vw,46px)] leading-[1.05] font-semibold tracking-[-0.035em]">
+              One team.
+              <br />
+              <span className="text-[#858C9A]">Every angle.</span>
+            </p>
+            <p className="mt-4.5 max-w-[340px] text-base leading-relaxed text-muted">
+              Photo, film, design, web, events and marketing under one roof.
+            </p>
+          </div>
+          <nav aria-label="Studio" className="grid grid-cols-2 gap-x-10 font-medium">
+            {studio.map((l) => (
+              <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center hover:text-blue-light">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex flex-col text-lg font-medium lg:items-end">
+            <a href={`mailto:${site.contact.email}`} className="inline-flex min-h-11 items-center hover:text-blue-light">
+              {site.contact.email}
+            </a>
+            <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`} className="inline-flex min-h-11 items-center hover:text-blue-light">
+              {site.contact.phone}
+            </a>
+            <div className="mt-3.5 flex gap-3">
+              {site.social
+                .filter((s) => icons[s.label])
+                .map((s) => (
+                  <a key={s.label} href={s.href} aria-label={s.label} className={round} rel="noopener noreferrer">
+                    <Icon>{icons[s.label]}</Icon>
+                  </a>
+                ))}
+            </div>
+          </div>
         </div>
-        <FooterCol title="Services">
+
+        <nav
+          aria-label="Services"
+          className="mt-12 grid grid-cols-2 gap-x-5 border-y border-line-strong py-2 text-[15px] font-medium lg:mt-10 lg:flex lg:justify-between lg:gap-x-3 lg:py-0 lg:text-[13px] xl:text-[15px]"
+        >
           {services.map((s) => (
-            <Link key={s.slug} href={`/services/${s.slug}`} className="hover:text-white">
+            <Link key={s.slug} href={`/services/${s.slug}`} className="inline-flex min-h-13 items-center hover:text-blue-light">
               {s.shortName}
             </Link>
           ))}
-        </FooterCol>
-        <FooterCol title="Studio">
-          {studio.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:text-white">
-              {l.label}
-            </Link>
-          ))}
-        </FooterCol>
-        <FooterCol title="Say hello">
-          <a href={`mailto:${site.contact.email}`} className="hover:text-white">
-            {site.contact.email}
-          </a>
-          <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`} className="hover:text-white">
-            {site.contact.phone}
-          </a>
-          {site.social.slice(0, 2).map((s) => (
-            <a key={s.label} href={s.href} className="hover:text-white" rel="noopener noreferrer">
-              {s.label}
-            </a>
-          ))}
-        </FooterCol>
-      </div>
+        </nav>
 
-      <p
-        aria-label="crentive"
-        className="flex font-display text-[clamp(72px,21.5vw,300px)] leading-[0.8] font-extrabold tracking-[-0.06em] select-none"
-      >
-        {word.split("").map((ch, i) => (
-          <span key={i} className="mask-line" aria-hidden="true">
-            <span data-reveal className="block" style={vars({ "--i": i })}>
-              {ch}
+        <div className="mt-5 flex items-center justify-between gap-5 text-sm text-soft lg:mt-[calc(13.84vw-56px)]">
+          <p>
+            © {site.year} {site.name}
+            <span className="mt-1 flex gap-4 lg:mt-0 lg:ml-4 lg:inline-flex">
+              <Link href="/privacy" className="hover:text-blue-light">
+                Privacy
+              </Link>
+              <Link href="/terms" className="hover:text-blue-light">
+                Terms
+              </Link>
             </span>
-          </span>
-        ))}
-        <span className="mask-line" aria-hidden="true">
-          <span data-reveal className="block text-blue" style={vars({ "--i": word.length + 2 })}>
-            .
-          </span>
-        </span>
-      </p>
-
-      <div className="mt-9 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-muted">
-        <span>
-          © {site.year} {site.name}
-        </span>
-        <span>
-          <Link href="/privacy" className="hover:text-white">
-            Privacy
-          </Link>{" "}
-          ·{" "}
-          <Link href="/terms" className="hover:text-white">
-            Terms
-          </Link>
-        </span>
+          </p>
+          <p className="flex items-center gap-4.5">
+            <span className="hidden sm:inline">{site.slogans.hero}</span>
+            <a href="#top" aria-label="Back to top" className={round}>
+              <Icon>
+                <path d="M12 19V5M6 11l6-6 6 6" />
+              </Icon>
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
 }
 
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+function Icon({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 text-[15px]">
-      <p className="mb-1.5 text-[13px] text-muted">{title}</p>
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       {children}
-    </div>
+    </svg>
   );
 }

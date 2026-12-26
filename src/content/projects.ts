@@ -11,7 +11,7 @@ export const projects: Project[] = [
     slug: "crentive-rebrand",
     title: "crentive rebrand",
     client: "The crentive Team",
-    service: "graphic-design",
+    service: "branding",
     discipline: "Brand identity · Signage",
     year: "2026",
     summary: "A new name, a new mark and one flowing line that ties every piece of the studio together.",
@@ -20,29 +20,27 @@ export const projects: Project[] = [
       "The \"en.\" mark is drawn as a single continuous line ending in a blue dot, the same gesture that runs through the reel, the stationery and this website.",
       "[Add the outcome: launch reach, client response, what the new identity made possible.]",
     ],
-    cover: { alt: "crentive 3D logo signage", placeholder: "3D logo signage" },
+    cover: { src: "/images/brand/signage.jpg", alt: "crentive 3D logo signage" },
     gallery: [
-      { alt: "crentive letterhead and blue envelope", placeholder: "Stationery" },
-      { alt: "Black crentive business cards", placeholder: "Business cards" },
-      { alt: "Black tote bag with the crentive mark", placeholder: "Tote bag" },
+      { src: "/images/brand/stationery.jpg", alt: "crentive letterhead and blue envelope" },
+      { src: "/images/brand/cards.jpg", alt: "Black crentive business cards" },
+      { src: "/images/brand/tote.jpg", alt: "Black tote bag with the crentive mark" },
     ],
-    featured: true,
   },
   {
     slug: "stationery-system",
     title: "Stationery system",
     client: "The crentive Team",
-    service: "graphic-design",
-    discipline: "Graphic Design · Print",
+    service: "branding",
+    discipline: "Branding · Print",
     year: "2026",
     summary: "Letterheads, envelopes and cards in deep navy and electric blue.",
     body: placeholderBody,
-    cover: { alt: "crentive letterhead and blue envelope", placeholder: "Letterhead & envelope" },
+    cover: { src: "/images/brand/stationery.jpg", alt: "crentive letterhead and blue envelope" },
     gallery: [
       { alt: "", placeholder: "Detail" },
       { alt: "", placeholder: "Detail" },
     ],
-    featured: true,
   },
   {
     slug: "moonlit-ascent",
@@ -52,26 +50,24 @@ export const projects: Project[] = [
     year: "[Year]",
     summary: "[One-line summary of the shoot.]",
     body: placeholderBody,
-    cover: { alt: "Climbers below a moonlit mountain", placeholder: "Moonlit mountain", position: "60% 50%" },
+    cover: { src: "/images/brand/mountain.jpg", alt: "Climbers below a moonlit mountain", position: "60% 50%" },
     gallery: [
       { alt: "", placeholder: "Photo" },
       { alt: "", placeholder: "Photo" },
       { alt: "", placeholder: "Photo" },
     ],
-    featured: true,
   },
   {
     slug: "studio-merch",
     title: "Studio merch",
     client: "The crentive Team",
-    service: "graphic-design",
-    discipline: "Graphic Design · Merchandise",
+    service: "branding",
+    discipline: "Branding · Merchandise",
     year: "2026",
     summary: "Totes, tees and stickers carrying the en. line.",
     body: placeholderBody,
-    cover: { alt: "Black tote bag with the crentive mark", placeholder: "Tote bag" },
+    cover: { src: "/images/brand/tote.jpg", alt: "Black tote bag with the crentive mark" },
     gallery: [{ alt: "", placeholder: "Merch detail" }],
-    featured: true,
   },
   {
     slug: "brand-reel",
@@ -87,7 +83,7 @@ export const projects: Project[] = [
   {
     slug: "web-project",
     title: "[Website project]",
-    service: "web-development",
+    service: "websites",
     discipline: "Web · E-commerce",
     year: "[Year]",
     summary: "[One-line summary of the website.]",
@@ -107,8 +103,6 @@ export const projects: Project[] = [
     gallery: [{ alt: "", placeholder: "Post" }, { alt: "", placeholder: "Post" }],
   },
 ];
-
-export const featuredProjects = projects.filter((p) => p.featured);
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

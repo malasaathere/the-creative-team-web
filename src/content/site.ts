@@ -11,12 +11,13 @@ export const site = {
   },
   description:
     "We turn ideas into visual identities, meaningful content and digital experiences built to move brands forward.",
-  /** Set to "/brand/crentive-logo.svg" (or .png) once the logo file is in /public/brand. */
-  logo: null as string | null,
+  logo: "/brand/crentive-logo.svg" as string | null,
   contact: {
     email: "[hello@yourdomain.com]",
     phone: "[+94 00 000 0000]",
     location: "Sri Lanka",
+    /** Shown on the home page hero card. */
+    nextFree: "[date]",
     hours: "[Mon–Fri, 9:00–18:00]",
   },
   social: [
@@ -36,24 +37,16 @@ export const mainNav = [
   { label: "About", href: "/about" },
 ] as const;
 
-export const heroMedia: MediaRef = {
-  // The blue-cloth image from the teaser flyer goes here.
-  alt: "",
-  placeholder: "Hero visual — blue cloth from the teaser flyer",
-};
-
 export const behindTheWork: MediaRef[] = [
-  { alt: "Climbers below a moonlit mountain peak", placeholder: "Moonlit mountain" },
-  { alt: "crentive logo as 3D signage on a concrete wall", placeholder: "3D logo signage" },
-  { alt: "Black crentive business cards", placeholder: "Business cards" },
+  { src: "/images/brand/mountain.jpg", alt: "Climbers below a moonlit mountain peak", position: "62% 50%" },
+  { src: "/images/brand/signage.jpg", alt: "crentive logo as 3D signage on a concrete wall" },
+  { src: "/images/brand/cards.jpg", alt: "Black crentive business cards" },
 ];
-
-export const clients: string[] = Array.from({ length: 8 }, () => "[Client logo]");
 
 export const stats: Stat[] = [
   { value: null, suffix: "+", label: "Projects delivered" },
   { value: null, suffix: "+", label: "Brands we work with" },
-  { value: 5, label: "Crafts under one roof" },
+  { value: 8, label: "Crafts under one roof" },
   { value: null, label: "Years creating together" },
 ];
 
@@ -71,14 +64,15 @@ export const awards: Award[] = [
 
 export const testimonials: Testimonial[] = [
   {
-    quote: "[A short quote from a client about working with the team, one or two sentences.]",
+    quote: "[A real quote from a photography or film client, one or two sentences.]",
     name: "[Client name]",
-    company: "[Company]",
+    role: "[Role, company]",
   },
+  { quote: "[A real quote from an event client, one or two sentences.]", name: "[Client name]", role: "[Role, company]" },
   {
-    quote: "[A second client quote. Keep it specific: what changed for their brand after working with you.]",
+    quote: "[A real quote from a branding or website client, one or two sentences.]",
     name: "[Client name]",
-    company: "[Company]",
+    role: "[Role, company]",
   },
 ];
 

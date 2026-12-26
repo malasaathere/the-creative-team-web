@@ -6,14 +6,14 @@ export function Faq({ items, title = "Questions, answered" }: { items: FaqItem[]
       <h2 className="mb-8 text-center text-[clamp(30px,3.4vw,44px)] font-bold tracking-[-0.03em]" data-reveal>
         {title}
       </h2>
-      <div className="border-b border-white/12">
+      <div className="border-b border-line">
         {items.map((f, i) => (
-          <details key={f.q} className="group border-t border-white/12 px-1 py-5.5" open={i === 0}>
+          <details key={f.q} className="group border-t border-line px-1 py-5.5" open={i === 0}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
               {f.q}
               <span
                 aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/20 text-lg transition-transform duration-300 group-open:rotate-45"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-lg transition-transform duration-300 group-open:rotate-45"
               >
                 +
               </span>

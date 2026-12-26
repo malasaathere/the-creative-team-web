@@ -7,16 +7,17 @@
    or as CSS variables (var(--color-blue)).
 ------------------------------------------------------------------- */
 @theme {
-  --color-bg: #05070d;
-  --color-surface: #0b1020;
-  --color-card: #111726;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.18);
-  --color-text: #eef1f6;
-  --color-soft: #c3cee0;
-  --color-muted: #8a94a6;
+  --color-bg: #fbfbfc;
+  --color-surface: #ffffff;
+  --color-card: #e8eaee;
+  --color-line: #dfe3e9;
+  --color-line-strong: #c9d3e2;
+  --color-text: #0a0c10;
+  --color-soft: #414856;
+  --color-muted: #5b6270;
   --color-blue: #0078ff;
-  --color-blue-light: #4fa3ff;
+  /* blue for small text and links (passes contrast on white) */
+  --color-blue-light: #0066db;
 
   /* one tone per service */
   --color-design: #0078ff;
@@ -27,6 +28,7 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
 
   --radius-hero: 32px;
   --radius-card: 24px;
@@ -36,6 +38,20 @@
   --ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
 
   --breakpoint-xs: 30rem;
+}
+
+/* Flips every token for dark cards and photo overlays placed on the light page */
+.on-dark {
+  --color-bg: #0a0c10;
+  --color-surface: #14171d;
+  --color-card: #1b1f27;
+  --color-line: rgb(255 255 255 / 0.16);
+  --color-line-strong: rgb(255 255 255 / 0.4);
+  --color-text: #ffffff;
+  --color-soft: #d5dae3;
+  --color-muted: #a9b1bf;
+  --color-blue-light: #6fb4ff;
+  color: var(--color-text);
 }
 
 @layer base {
@@ -86,17 +102,6 @@ html.lenis body {
 }
 .lenis.lenis-stopped {
   overflow: clip;
-}
-
-/* Faint film grain over the navy, as on the flyer */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ------------------------------------------------------------------
@@ -185,51 +190,6 @@ html.lenis body {
   transform: none;
 }
 
-/* Icons draw themselves when revealed */
-.js .draw-icon path,
-.js .draw-icon rect,
-.js .draw-icon circle {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.6s var(--ease-expo) 0.2s;
-}
-.js .is-in .draw-icon path,
-.js .is-in .draw-icon rect,
-.js .is-in .draw-icon circle,
-.js .draw-icon.is-in path,
-.js .draw-icon.is-in rect,
-.js .draw-icon.is-in circle {
-  stroke-dashoffset: 0;
-}
-
-/* Endless logo marquee */
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 32s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Slow drift for the hero colour wash */
-.drift {
-  animation: drift 14s ease-in-out infinite alternate;
-}
-@keyframes drift {
-  to {
-    transform: translate3d(6%, 4%, 0) scale(1.12);
-  }
-}
-.drift-slow {
-  animation: drift 22s ease-in-out infinite alternate-reverse;
-}
-
 /* Black-and-white tiles that turn to colour */
 .bw {
   filter: grayscale(1);
@@ -247,6 +207,131 @@ html.lenis body {
 }
 .lift:hover {
   transform: translateY(-6px);
+}
+
+/* ------------------------------------------------------------------
+   Home page
+------------------------------------------------------------------- */
+
+/* Hero: service cards orbit the photographer in 3D. The portrait sits at
+   depth 0, so cards pass in front of and behind it. */
+.stage {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+}
+.scene {
+  position: absolute;
+  inset: auto 0 0;
+  height: 664px;
+  perspective: 1800px;
+  perspective-origin: 50% 40%;
+  transform-style: preserve-3d;
+  transform: scale(0.72);
+  transform-origin: 50% 100%;
+}
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 412px;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: ring-spin 48s linear infinite;
+}
+.scene:hover .ring {
+  animation-play-state: paused;
+}
+@keyframes ring-spin {
+  from {
+    transform: rotateX(-9deg) rotateY(-14deg);
+  }
+  to {
+    transform: rotateX(-9deg) rotateY(-374deg);
+  }
+}
+.ring-card {
+  position: absolute;
+  left: -98px;
+  top: -58px;
+  width: 196px;
+  height: 116px;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * 45deg)) translateZ(430px);
+}
+.ring-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  backface-visibility: hidden;
+}
+.ring-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Circular "Seen. Heard. Remembered." badge */
+.badge-turn {
+  animation: badge-turn 30s linear infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes badge-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fanned website mockups */
+.fan {
+  position: absolute;
+  left: 50%;
+  top: -40px;
+  width: 940px;
+  height: 300px;
+  margin-left: -470px;
+  text-align: left;
+  transform: scale(0.46);
+}
+.fan-card {
+  position: absolute;
+  width: 330px;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 26px 50px rgb(16 24 40 / 0.22);
+  transform: rotate(var(--tilt));
+  transition: transform 0.5s var(--ease-expo);
+}
+.fan-card:hover {
+  z-index: 5;
+  transform: translateY(-18px);
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    height: 664px;
+    margin-top: -12px;
+  }
+  .scene {
+    transform: none;
+  }
+  .fan {
+    top: 128px;
+    transform: none;
+  }
+}
+
+/* Faint blueprint grid behind the footer and page headers */
+.blueprint {
+  background-image:
+    linear-gradient(#e9eef6 1px, transparent 1px), linear-gradient(90deg, #e9eef6 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(transparent, #000 60%);
+}
+
+/* The footer wordmark's blue light: rests on the logo's dot, follows the mouse */
+.word-light {
+  mask-image: radial-gradient(circle 300px at var(--mx, 58.2%) var(--my, 88%), #000, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -267,12 +352,11 @@ html.lenis body {
     clip-path: none;
     transform: none;
   }
-  .js .draw-icon path,
-  .js .draw-icon rect,
-  .js .draw-icon circle {
-    stroke-dashoffset: 0;
-  }
-  .marquee-track {
+  .ring,
+  .badge-turn {
     animation: none;
+  }
+  .ring {
+    transform: rotateX(-9deg) rotateY(-14deg);
   }
 }

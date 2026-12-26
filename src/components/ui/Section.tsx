@@ -5,9 +5,9 @@ export function Container({ className, children }: { className?: string; childre
   return <div className={cn("mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-10", className)}>{children}</div>;
 }
 
-export function Eyebrow({ children, className, color }: { children: ReactNode; className?: string; color?: string }) {
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn("mb-4 text-sm font-semibold text-photo", className)} style={color ? { color } : undefined}>
+    <p className={cn("mb-4 text-sm font-semibold text-blue-light", className)}>
       {children}
     </p>
   );
@@ -35,16 +35,15 @@ type HeaderProps = {
   action?: ReactNode;
   align?: "split" | "center";
   className?: string;
-  eyebrowColor?: string;
 };
 
 /** The two-column section header used on every section (eyebrow + heading left, text + CTA right). */
-export function SectionHeader({ eyebrow, title, body, action, align = "split", className, eyebrowColor }: HeaderProps) {
+export function SectionHeader({ eyebrow, title, body, action, align = "split", className }: HeaderProps) {
   if (align === "center") {
     return (
       <div className={cn("mb-10 text-center", className)} data-reveal>
-        <Eyebrow color={eyebrowColor}>{eyebrow}</Eyebrow>
-        <h2 className="text-[clamp(34px,4.4vw,60px)] leading-[1.04] font-bold tracking-[-0.03em]">
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h2 className="text-[clamp(34px,4.4vw,60px)] leading-[1.04] font-semibold tracking-[-0.04em]">
           <Lines text={title} />
         </h2>
         {body ? <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">{body}</p> : null}
@@ -54,14 +53,14 @@ export function SectionHeader({ eyebrow, title, body, action, align = "split", c
   return (
     <div className={cn("mb-12 flex flex-wrap items-end justify-between gap-8", className)}>
       <div className="min-w-0 flex-[1_1_520px]" data-reveal>
-        <Eyebrow color={eyebrowColor}>{eyebrow}</Eyebrow>
-        <h2 className="text-[clamp(34px,4.4vw,60px)] leading-[1.04] font-bold tracking-[-0.03em]">
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h2 className="text-[clamp(34px,4.4vw,60px)] leading-[1.04] font-semibold tracking-[-0.04em]">
           <Lines text={title} />
         </h2>
       </div>
       {body || action ? (
         <div className="flex flex-[0_1_420px] flex-col justify-end gap-6" data-reveal style={vars({ "--i": 1 })}>
-          {body ? <p className="text-base leading-relaxed text-muted md:text-lg md:text-soft">{body}</p> : null}
+          {body ? <p className="text-base leading-relaxed text-muted md:text-lg">{body}</p> : null}
           {action ? <div>{action}</div> : null}
         </div>
       ) : null}

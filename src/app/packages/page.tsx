@@ -6,11 +6,10 @@ import { Faq } from "@/components/ui/Faq";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, Eyebrow } from "@/components/ui/Section";
 import { services } from "@/content/services";
-import { toneHex, toneWash } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Packages",
-  description: "Three packages for each of our five services, with starting prices in LKR.",
+  description: "Three packages for each of our eight services, with starting prices in LKR.",
 };
 
 const faqs = [
@@ -32,7 +31,6 @@ export default function PackagesPage() {
       <PageHero
         eyebrow="Packages"
         title={"Simple packages\nfor every stage"}
-        background={toneWash("photo")}
         intro="Pick a starting point for any service. Every package can be adjusted, and the middle one is where most clients land."
       >
         <nav aria-label="Jump to service" className="flex flex-wrap gap-2">
@@ -40,7 +38,7 @@ export default function PackagesPage() {
             <a
               key={s.slug}
               href={`#${s.slug}`}
-              className="rounded-full border border-white/30 px-3.5 py-2 text-[13px] transition-colors hover:bg-white/10"
+              className="rounded-full border border-line-strong px-3.5 py-2 text-[13px] transition-colors hover:bg-text/5"
             >
               {s.shortName}
             </a>
@@ -53,18 +51,18 @@ export default function PackagesPage() {
           <Container className="pt-24">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6" data-reveal>
               <div>
-                <Eyebrow color={s.toneText}>
-                  {s.number} · {s.shortName}
+                <Eyebrow>
+                  Service {s.number}
                 </Eyebrow>
                 <h2 className="text-[clamp(30px,3.4vw,48px)] leading-[1.05] font-bold tracking-[-0.03em]">{s.name}</h2>
               </div>
-              <Link href={`/services/${s.slug}`} className="text-[15px] font-semibold hover:text-white">
+              <Link href={`/services/${s.slug}`} className="text-[15px] font-semibold hover:text-blue-light">
                 About this service <span aria-hidden="true">→</span>
               </Link>
             </div>
             <div className="grid gap-5 md:grid-cols-3">
               {s.packages.map((p, i) => (
-                <PackageCard key={p.id} pkg={p} index={i} accent={toneHex[s.tone]} href={`/book?package=${p.id}`} />
+                <PackageCard key={p.id} pkg={p} index={i} href={`/book?package=${p.id}`} />
               ))}
             </div>
           </Container>

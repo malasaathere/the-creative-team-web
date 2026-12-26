@@ -5,7 +5,7 @@ import { ContactForm, ContactFormFromUrl } from "@/components/forms/ContactForm"
 import { packageLabels, productLabels, serviceOptions } from "@/components/forms/formOptions";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Section";
-import { toneWash, vars } from "@/lib/utils";
+import { vars } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Book a session",
@@ -27,7 +27,6 @@ export default function BookPage() {
       <PageHero
         eyebrow="Book a session"
         title={"Let's find\na time"}
-        background={toneWash("design")}
         intro="Tell us what you'd like to book and when. We'll confirm a slot within one working day."
       />
 
@@ -36,7 +35,7 @@ export default function BookPage() {
           <aside>
             <ol className="flex flex-col gap-8">
               {steps.map((s, i) => (
-                <li key={s.title} className="flex gap-5 border-t border-white/10 pt-5" data-reveal style={vars({ "--i": i })}>
+                <li key={s.title} className="flex gap-5 border-t border-line pt-5" data-reveal style={vars({ "--i": i })}>
                   <span className="font-display text-3xl font-bold text-blue">{String(i + 1).padStart(2, "0")}</span>
                   <span>
                     <span className="mb-1 block text-lg font-semibold">{s.title}</span>
@@ -45,9 +44,9 @@ export default function BookPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-10 rounded-2xl border border-white/10 bg-surface p-5 text-sm leading-relaxed text-muted">
+            <p className="mt-10 rounded-2xl border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
               Online booking with live time slots is coming soon. Not ready to book?{" "}
-              <Link href="/packages" className="text-text underline underline-offset-4 hover:text-white">
+              <Link href="/packages" className="text-text underline underline-offset-4 hover:text-blue-light">
                 Compare packages
               </Link>
               .

@@ -3,11 +3,11 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const SELECTOR = "[data-reveal]:not(.is-in), .draw-icon:not(.is-in)";
+const SELECTOR = "[data-reveal]:not(.is-in)";
 
 /**
- * One observer for the whole site: anything marked `data-reveal` (or a
- * `.draw-icon`) gets `.is-in` when it scrolls into view, and globals.css
+ * One observer for the whole site: anything marked `data-reveal`
+ * gets `.is-in` when it scrolls into view, and globals.css
  * does the animating. Server components only need the attribute.
  */
 export function RevealObserver() {

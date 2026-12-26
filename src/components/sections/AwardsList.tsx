@@ -31,13 +31,13 @@ export function AwardsList({ awards }: { awards: Award[] }) {
           </div>
         ))}
       </div>
-      <ul className="border-b border-white/10">
+      <ul className="border-b border-line">
         {awards.map((a, i) => (
           <li
             key={i}
             onPointerEnter={() => setHover(i)}
             data-reveal
-            className="flex justify-between gap-6 border-t border-white/10 px-3 py-5.5 transition-colors hover:bg-surface"
+            className="flex justify-between gap-6 border-t border-line px-3 py-5.5 transition-colors hover:bg-surface"
           >
             <span>
               <span className="mb-1 block text-[13px] text-blue-light">{a.kind}</span>
