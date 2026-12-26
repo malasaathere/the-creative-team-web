@@ -11,13 +11,13 @@
 export type ServiceSlug =
   | "photography"
   | "videography"
+  | "graphic-design"
   | "motion-graphics"
   | "websites"
   | "event-management"
   | "digital-marketing"
   | "social-media"
-  | "branding"
-  | "graphic-design";
+  | "branding";
 
 export type Tone = "design" | "photo" | "video" | "web" | "social";
 

@@ -125,7 +125,7 @@ function HeroNotes() {
       </div>
       <div className={`${card} top-[468px] right-11 w-[206px] rotate-7`}>
         <div className="mb-4.5 flex">
-          {[crafts[0], crafts[4], crafts[7]].map((c) => (
+          {[crafts[0], crafts[5], crafts[8]].map((c) => (
             <Image
               key={c.slug}
               src={asset(c.tile.src!)}

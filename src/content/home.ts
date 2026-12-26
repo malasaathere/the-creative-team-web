@@ -43,6 +43,16 @@ export const crafts: Craft[] = [
     },
   },
   {
+    slug: "graphic-design",
+    label: "Graphic design",
+    tile: media(`${B}/cards.jpg`, "Black crentive business cards"),
+    work: {
+      title: "Stationery system",
+      href: "/work/stationery-system",
+      media: media(`${B}/stationery.jpg`, "crentive letterhead and blue envelope"),
+    },
+  },
+  {
     slug: "motion-graphics",
     label: "Motion graphics",
     tile: media(`${P}/motion.jpg`, "A looping ribbon of blue light"),
@@ -96,16 +106,6 @@ export const crafts: Craft[] = [
       title: "Studio merch",
       href: "/work/studio-merch",
       media: media(`${B}/tote.jpg`, "Black tote bag with the crentive mark"),
-    },
-  },
-  {
-    slug: "graphic-design",
-    label: "Graphic design",
-    tile: media(`${B}/cards.jpg`, "Black crentive business cards"),
-    work: {
-      title: "Stationery system",
-      href: "/work/stationery-system",
-      media: media(`${B}/stationery.jpg`, "crentive letterhead and blue envelope"),
     },
   },
 ];
