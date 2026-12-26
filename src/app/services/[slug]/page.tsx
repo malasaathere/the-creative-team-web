@@ -153,6 +153,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="px-2 pt-10 sm:px-4">
         <Link
           href={`/services/${next.slug}`}
+          data-cursor="Next"
           className="on-dark group flex flex-wrap items-center justify-between gap-6 rounded-[24px] bg-bg p-8 sm:rounded-hero sm:p-14"
         >
           <span>

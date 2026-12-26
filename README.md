@@ -42,6 +42,8 @@ and every token inside it flips.
 
 - Scroll reveals: add `data-reveal` (fade + rise) or `data-reveal="clip"` (image wipe) to any
   element. Stagger with `style={vars({ "--i": index })}`.
+- The blue cursor dot runs site-wide. Add `data-cursor="View"` to a photo or card to give it a
+  labelled circle; links and buttons get the soft ring on their own.
 - The hero ring is pure CSS 3D and pauses on hover.
 - The footer wordmark is lit from the logo's blue dot; the light follows the mouse.
 - Everything falls back to simple, static layout with **Reduce motion** switched on.

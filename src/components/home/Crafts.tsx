@@ -23,16 +23,20 @@ export function Crafts() {
   const [over, setOver] = useState<ServiceSlug | null>(null);
 
   const tile = ([slug, h]: [ServiceSlug, number]) => (
-    <div
+    <Link
       key={slug}
+      href={`/services/${slug}`}
+      tabIndex={-1}
+      aria-hidden="true"
+      data-cursor="Explore"
       style={vars({ "--h": `${h}px` })}
       className={cn(
-        "relative h-55 overflow-hidden rounded-[22px] bg-card transition-opacity duration-300 lg:h-(--h)",
+        "relative block h-55 overflow-hidden rounded-[22px] bg-card transition-opacity duration-300 lg:h-(--h)",
         over && over !== slug && "opacity-20",
       )}
     >
       <Media media={bySlug[slug].tile} sizes="(min-width: 1024px) 20vw, 50vw" />
-    </div>
+    </Link>
   );
 
   return (
