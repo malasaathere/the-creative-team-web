@@ -3,7 +3,7 @@ import type { Award, MediaRef, Stat, TeamMember, Testimonial } from "./types";
 export const site = {
   name: "The crentive Team",
   shortName: "crentive",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   tagline: "Ideas move further.",
   slogans: {
     hero: "Seen. Heard. Remembered.",

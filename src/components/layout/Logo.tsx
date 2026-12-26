@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site } from "@/content/site";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 
 /**
  * The crentive wordmark. Until the real logo file is added (set `site.logo`),
@@ -10,7 +10,7 @@ export function Logo({ className, height = 30 }: { className?: string; height?: 
   if (site.logo) {
     return (
       <Image
-        src={site.logo}
+        src={asset(site.logo)}
         alt="crentive"
         width={Math.round(height * 5.54)}
         height={height}

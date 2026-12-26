@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { crafts, heroPortrait } from "@/content/home";
-import { vars } from "@/lib/utils";
+import { asset, vars } from "@/lib/utils";
 
 /**
  * The photographer with the eight services orbiting her as glass cards.
@@ -13,7 +13,7 @@ export function HeroRing() {
     <div className="stage">
       <div className="scene">
         <Image
-          src={heroPortrait.src!}
+          src={asset(heroPortrait.src!)}
           alt={heroPortrait.alt}
           width={560}
           height={700}
@@ -30,7 +30,7 @@ export function HeroRing() {
                 className="ring-face flex items-center gap-3 border border-white bg-surface/93 p-2.5 text-[15px] leading-tight font-semibold shadow-[0_18px_40px_rgb(16_24_40/0.14)]"
               >
                 <Image
-                  src={c.tile.src!}
+                  src={asset(c.tile.src!)}
                   alt=""
                   width={70}
                   height={94}
@@ -40,7 +40,7 @@ export function HeroRing() {
                 <span className="min-w-0 hyphens-auto">{c.slug === "social-media" ? "Social media" : c.label}</span>
               </Link>
               <span aria-hidden="true" className="ring-face ring-face-back pointer-events-none">
-                <Image src={c.tile.src!} alt="" fill sizes="200px" className="object-cover brightness-110" style={{ objectPosition: c.tile.position }} />
+                <Image src={asset(c.tile.src!)} alt="" fill sizes="200px" className="object-cover brightness-110" style={{ objectPosition: c.tile.position }} />
               </span>
             </li>
           ))}
