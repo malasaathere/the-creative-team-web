@@ -337,7 +337,7 @@ html.lenis body {
 /* ------------------------------------------------------------------
    Intro (see components/motion/Intro.tsx)
    0.0 grid  0.35 "en." is written  1.5 opens into the word
-   2.75 blue flood  3.2 clears in squares  4.0 done
+   2.75 blue flood  3.2 the script clears it in boxes (about 0.9 s)
    `intro` is on <html> only while it plays, so page entrances run behind it.
 ------------------------------------------------------------------- */
 .intro-stage {
@@ -350,7 +350,6 @@ html.lenis body {
   z-index: 100;
   display: block;
   overflow: hidden;
-  animation: intro-end 4.05s forwards;
 }
 .intro-skip .intro-stage {
   opacity: 0;
@@ -360,7 +359,6 @@ html.lenis body {
   position: absolute;
   inset: 0;
   background: #fbfbfc;
-  animation: intro-hide 0.01s linear 3.2s forwards;
 }
 .intro-grid {
   position: absolute;
@@ -414,24 +412,23 @@ html.lenis body {
   background: var(--color-blue);
   animation: intro-flood 0.45s cubic-bezier(0.7, 0, 0.6, 1) 2.75s both;
 }
-.intro-cells {
+.intro-boxes {
   position: absolute;
   inset: 0;
-  display: grid;
-  grid-template: repeat(5, 1fr) / repeat(9, 1fr);
-  visibility: hidden;
-  animation: intro-unhide 0.01s linear 3.2s forwards;
+  width: 100%;
+  height: 100%;
 }
-@media (orientation: portrait) {
-  .intro-cells {
-    grid-template: repeat(9, 1fr) / repeat(5, 1fr);
-  }
+/* The boxes are drawn: swap the logo scene for them */
+.intro-open .intro-stage {
+  pointer-events: none;
 }
-.intro-cells span {
-  background: var(--color-blue);
-  box-shadow: 0 0 0 1px var(--color-blue);
-  animation: intro-cell 0.35s ease-in both;
-  animation-delay: calc(3.22s + var(--i) * 0.035s);
+.intro-open .intro-scene {
+  display: none;
+}
+/* The 3D ring waits, so the browser has every frame free for the intro */
+.intro .ring,
+.intro .badge-turn {
+  animation-play-state: paused;
 }
 
 /* The page settles behind the blue, so every square that clears opens onto the finished page */
@@ -445,21 +442,6 @@ html.lenis body {
   animation-delay: 1.8s;
 }
 
-@keyframes intro-end {
-  to {
-    visibility: visible;
-  }
-}
-@keyframes intro-hide {
-  to {
-    visibility: hidden;
-  }
-}
-@keyframes intro-unhide {
-  to {
-    visibility: visible;
-  }
-}
 @keyframes intro-show {
   from {
     opacity: 0;
@@ -519,12 +501,6 @@ html.lenis body {
   }
   to {
     clip-path: circle(125vmax at var(--at));
-  }
-}
-@keyframes intro-cell {
-  to {
-    opacity: 0;
-    transform: scale(0.2);
   }
 }
 

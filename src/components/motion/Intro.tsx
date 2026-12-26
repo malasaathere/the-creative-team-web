@@ -23,34 +23,51 @@ const LETTERS = [
   },
 ];
 
-/** 9 x 5 squares, turned to 5 x 9 on upright screens. They clear in a scattered order. */
-const CELLS = Array.from({ length: 45 }, (_, i) => ((i % 9) * 7 + Math.floor(i / 9) * 11) % 13);
-
 /**
- * Runs in <head>, before the first paint: plays the intro once per visit
- * (browser tab), never with reduced motion, and lets a click, key press or
- * scroll skip it. Without JS the intro simply never shows.
+ * Runs in <head>, before the first paint. Plays the intro on the first page
+ * of a visit (browser tab) and whenever the home page is refreshed, never
+ * with reduced motion, and lets a click, key press or scroll skip it.
+ * Without JS the intro simply never shows.
+ *
+ * The blue boxes are one canvas rather than 45 animated elements, and their
+ * clock moves at most 40 ms per frame: a busy browser (Safari showed this)
+ * slows them down instead of skipping them.
  */
 export const introScript = `(function(){
 var h=document.documentElement;h.classList.add("js");
-try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("intro"))return;sessionStorage.setItem("intro","1")}catch(e){return}
+try{
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var nav=performance.getEntriesByType("navigation")[0],home=location.pathname.replace(/\\/$/,"")==="${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}";
+if(sessionStorage.getItem("intro")&&!(home&&nav&&nav.type==="reload"))return;
+sessionStorage.setItem("intro","1")}catch(e){return}
 h.classList.add("intro");
-var ev=["pointerdown","keydown","wheel","touchmove"],gone=false;
-function end(){if(gone)return;gone=true;h.classList.remove("intro","intro-skip");ev.forEach(function(n){removeEventListener(n,skip)});document.removeEventListener("animationend",done);document.removeEventListener("animationstart",morph)}
-function skip(){h.classList.add("intro-skip");setTimeout(end,320)}
-function done(e){if(e.animationName==="intro-end")end()}
+var ev=["pointerdown","keydown","wheel","touchmove"],gone=false,open=false;
+function end(){if(gone)return;gone=true;h.classList.remove("intro","intro-skip","intro-open");ev.forEach(function(n){removeEventListener(n,skip)});document.removeEventListener("animationend",flooded);document.removeEventListener("animationstart",morph)}
+function skip(){if(open)return;h.classList.add("intro-skip");setTimeout(end,320)}
 function morph(e){if(e.animationName==="intro-cam"){var m=document.getElementById("intro-morph");if(m&&m.beginElement)m.beginElement()}}
-document.addEventListener("animationstart",morph);
+function flooded(e){if(e.animationName==="intro-flood"&&!open&&!gone&&!h.classList.contains("intro-skip")){open=true;boxes()}}
+function boxes(){
+var c=document.getElementById("intro-boxes"),x=c&&c.getContext("2d");if(!x)return end();
+var w=innerWidth,v=innerHeight,r=Math.min(devicePixelRatio||1,2),wide=w>=v,nx=wide?9:5,ny=wide?5:9,bw=w/nx,bh=v/ny,t=0,last=0;
+c.width=w*r;c.height=v*r;x.scale(r,r);x.fillStyle="#0078ff";
+function draw(){x.clearRect(0,0,w,v);var left=0;
+for(var i=0;i<45;i++){var p=(t-60-((i%9)*7+Math.floor(i/9)*11)%13*42)/360;if(p>=1)continue;left++;
+var k=p<=0?0:1-Math.pow(1-p,2.3),z=1-.8*k,o=p<=0?.6:0;x.globalAlpha=1-k;
+x.fillRect((i%nx+.5-z/2)*bw-o,(Math.floor(i/nx)+.5-z/2)*bh-o,bw*z+2*o,bh*z+2*o)}
+return left}
+function step(n){if(gone)return;t+=last?Math.min(n-last,40):0;last=n;if(draw())requestAnimationFrame(step);else end()}
+draw();h.classList.add("intro-open");requestAnimationFrame(step)}
 ev.forEach(function(n){addEventListener(n,skip,{passive:true})});
-document.addEventListener("animationend",done);
-setTimeout(end,8000);
+document.addEventListener("animationstart",morph);
+document.addEventListener("animationend",flooded);
+setTimeout(end,12000);
 })()`;
 
 /**
  * Opening animation: the blueprint grid draws, "en." is written in one line,
  * opens into the full word, and its blue dot floods the screen, then clears
- * in squares to show the page. All timing is CSS ("Intro" in globals.css), so
- * it starts with the first paint and doesn't wait for React.
+ * in boxes to show the page. The logo part is CSS ("Intro" in globals.css) and
+ * the boxes are drawn by introScript, so nothing waits for React.
  */
 export function Intro() {
   return (
@@ -102,11 +119,7 @@ export function Intro() {
         </svg>
         <div className="intro-flood" />
       </div>
-      <div className="intro-cells">
-        {CELLS.map((order, i) => (
-          <span key={i} style={vars({ "--i": order })} />
-        ))}
-      </div>
+      <canvas id="intro-boxes" className="intro-boxes" />
     </div>
   );
 }
