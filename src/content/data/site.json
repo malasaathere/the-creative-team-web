@@ -1,0 +1,38 @@
+{
+  "description": "We turn ideas into visual identities, meaningful content and digital experiences built to move brands forward.",
+  "contact": {
+    "email": "thecreativeteam04@gmail.com",
+    "phone": "+94 76 948 1243",
+    "location": "Sri Lanka",
+    "nextFree": "[date]",
+    "hours": "[Mon–Fri, 9:00–18:00]"
+  },
+  "social": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/thecreativeteam04"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/share/1AH5164J9c/"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/thecreativeteam04/"
+    }
+  ],
+  "footer": {
+    "title": "One team.\nEvery angle.",
+    "text": "Photo, film, graphic design, web, events and marketing under one roof."
+  },
+  "show": {
+    "crafts": true,
+    "work": true,
+    "websites": true,
+    "quotes": true,
+    "values": true,
+    "team": true,
+    "photos": true,
+    "shop": true
+  }
+}

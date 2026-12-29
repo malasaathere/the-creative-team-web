@@ -1,0 +1,260 @@
+{
+  "portrait": {
+    "src": "/images/placeholders/hero-photographer.webp",
+    "alt": "A photographer in a black turtleneck holding a film camera and looking up"
+  },
+  "crafts": [
+    {
+      "slug": "photography",
+      "label": "Photography",
+      "tile": {
+        "src": "/images/placeholders/photo.jpg",
+        "alt": "Hands adjusting a camera lens"
+      },
+      "work": {
+        "title": "[Project name]",
+        "href": "/work?service=photography",
+        "media": {
+          "src": "/images/placeholders/portrait.jpg",
+          "alt": "Portrait of a man in a linen shirt under palm shadows"
+        }
+      }
+    },
+    {
+      "slug": "videography",
+      "label": "Videography",
+      "tile": {
+        "src": "/images/placeholders/video.jpg",
+        "alt": "A videographer filming on a beach",
+        "position": "72% 75%"
+      },
+      "work": {
+        "title": "[Project name]",
+        "href": "/work?service=videography",
+        "media": {
+          "src": "/images/placeholders/crew.jpg",
+          "alt": "A crew of three lighting a product in a studio"
+        }
+      }
+    },
+    {
+      "slug": "graphic-design",
+      "label": "Graphic design",
+      "tile": {
+        "src": "/images/brand/cards.jpg",
+        "alt": "Black crentive business cards"
+      },
+      "work": {
+        "title": "Stationery system",
+        "href": "/work/stationery-system",
+        "media": {
+          "src": "/images/brand/stationery.jpg",
+          "alt": "crentive letterhead and blue envelope"
+        }
+      }
+    },
+    {
+      "slug": "motion-graphics",
+      "label": "Motion graphics",
+      "tile": {
+        "src": "/images/placeholders/motion.jpg",
+        "alt": "A looping ribbon of blue light"
+      },
+      "work": {
+        "title": "[Project name]",
+        "href": "/services/motion-graphics",
+        "media": {
+          "src": "/images/placeholders/motion.jpg",
+          "alt": "Blue light ribbon"
+        }
+      }
+    },
+    {
+      "slug": "websites",
+      "label": "Websites",
+      "tile": {
+        "src": "/images/placeholders/website.jpg",
+        "alt": "A designer laying out a website on a monitor",
+        "position": "50% 45%"
+      },
+      "work": {
+        "title": "[Project name]",
+        "href": "/work?service=websites",
+        "media": {
+          "src": "/images/placeholders/stairs.jpg",
+          "alt": "Curved white staircase against a pale sky"
+        }
+      }
+    },
+    {
+      "slug": "event-management",
+      "label": "Event management",
+      "tile": {
+        "src": "/images/placeholders/event.jpg",
+        "alt": "A crowd with raised hands under stage lights",
+        "position": "50% 38%"
+      },
+      "work": {
+        "title": "[Project name]",
+        "href": "/services/event-management",
+        "media": {
+          "src": "/images/placeholders/wedding.jpg",
+          "alt": "A bride and groom's hands touching"
+        }
+      }
+    },
+    {
+      "slug": "digital-marketing",
+      "label": "Digital marketing",
+      "tile": {
+        "src": "/images/placeholders/marketing.jpg",
+        "alt": "A blank billboard over a rainy street with a tuk-tuk passing",
+        "position": "42% 35%"
+      },
+      "work": {
+        "title": "[Project name]",
+        "href": "/services/digital-marketing",
+        "media": {
+          "src": "/images/placeholders/marketing.jpg",
+          "alt": "Billboard over a rainy street"
+        }
+      }
+    },
+    {
+      "slug": "social-media",
+      "label": "Social media marketing",
+      "tile": {
+        "src": "/images/placeholders/social.jpg",
+        "alt": "Hands photographing a plate of food with a phone",
+        "position": "50% 45%"
+      },
+      "work": {
+        "title": "[Project name]",
+        "href": "/work?service=social-media",
+        "media": {
+          "src": "/images/placeholders/social.jpg",
+          "alt": "Phone and plate of food from above"
+        }
+      }
+    },
+    {
+      "slug": "branding",
+      "label": "Branding",
+      "tile": {
+        "src": "/images/placeholders/branding.jpg",
+        "alt": "Blank white and blue stationery with a small box"
+      },
+      "work": {
+        "title": "Studio merch",
+        "href": "/work/studio-merch",
+        "media": {
+          "src": "/images/brand/tote.jpg",
+          "alt": "Black tote bag with the crentive mark"
+        }
+      }
+    }
+  ],
+  "arch": [
+    [
+      {
+        "src": "/images/placeholders/stairs.jpg",
+        "alt": "White staircase"
+      },
+      {
+        "src": "/images/brand/cards.jpg",
+        "alt": "Black crentive business cards"
+      }
+    ],
+    [
+      {
+        "src": "/images/placeholders/photo.jpg",
+        "alt": "Camera lens",
+        "position": "20% 60%"
+      },
+      {
+        "src": "/images/placeholders/wedding.jpg",
+        "alt": "Wedding hands"
+      },
+      {
+        "src": "/images/brand/signage.jpg",
+        "alt": "crentive logo signage"
+      }
+    ],
+    [
+      {
+        "src": "/images/placeholders/portrait.jpg",
+        "alt": "Portrait in palm shade"
+      }
+    ],
+    [
+      {
+        "src": "/images/placeholders/crew.jpg",
+        "alt": "Studio crew at work",
+        "position": "62% 50%"
+      }
+    ],
+    [
+      {
+        "src": "/images/placeholders/motion.jpg",
+        "alt": "Blue light ribbon",
+        "position": "40% 50%"
+      }
+    ],
+    [
+      {
+        "src": "/images/placeholders/video.jpg",
+        "alt": "Videographer on a beach",
+        "position": "88% 50%"
+      }
+    ],
+    [
+      {
+        "src": "/images/placeholders/social.jpg",
+        "alt": "Food being photographed"
+      },
+      {
+        "src": "/images/brand/tote.jpg",
+        "alt": "crentive tote bag"
+      },
+      {
+        "src": "/images/placeholders/event.jpg",
+        "alt": "Concert crowd",
+        "position": "50% 45%"
+      }
+    ],
+    [
+      {
+        "src": "/images/placeholders/marketing.jpg",
+        "alt": "Billboard on a rainy street",
+        "position": "50% 75%"
+      },
+      {
+        "src": "/images/placeholders/branding.jpg",
+        "alt": "Blank stationery and box",
+        "position": "75% 40%"
+      }
+    ]
+  ],
+  "concepts": {
+    "event": {
+      "src": "/images/placeholders/event.jpg",
+      "alt": "",
+      "position": "50% 38%"
+    },
+    "wedding": {
+      "src": "/images/placeholders/wedding.jpg",
+      "alt": "",
+      "position": "60% 50%"
+    },
+    "shop": {
+      "src": "/images/placeholders/branding.jpg",
+      "alt": "",
+      "position": "60% 38%"
+    },
+    "portfolio": {
+      "src": "/images/placeholders/stairs.jpg",
+      "alt": "",
+      "position": "50% 62%"
+    }
+  }
+}

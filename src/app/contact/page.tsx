@@ -4,6 +4,7 @@ import { ContactForm, ContactFormFromUrl } from "@/components/forms/ContactForm"
 import { packageLabels, productLabels, serviceOptions } from "@/components/forms/formOptions";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Section";
+import { pages } from "@/content/pages";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -16,9 +17,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title={"Let's build\nsomething"}
-        intro="Tell us what you're working on. We read every message and reply within one working day."
+        eyebrow={pages.contact.eyebrow}
+        title={pages.contact.title}
+        intro={pages.contact.intro}
       />
 
       <Container className="py-20 lg:py-28">

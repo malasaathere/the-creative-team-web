@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { pages } from "@/content/pages";
 import { crafts, type Craft } from "@/content/home";
 import type { ServiceSlug } from "@/content/types";
 import { cn, vars } from "@/lib/utils";
+import { Lines } from "../ui/Lines";
 import { Media } from "../ui/Media";
 
 const bySlug = Object.fromEntries(crafts.map((c) => [c.slug, c])) as Record<ServiceSlug, Craft>;
@@ -45,13 +47,10 @@ export function Crafts() {
     <div className="relative">
       <div className="mb-7 lg:absolute lg:top-0 lg:left-0 lg:z-10 lg:mb-0 lg:w-[38%]">
         <h2 className="text-[clamp(36px,5vw,68px)] leading-[1.02] font-semibold tracking-[-0.04em]">
-          Nine crafts.
-          <br />
-          <span className="text-[#858C9A]">One team.</span>
+          <Lines text={pages.home.crafts.title} grey />
         </h2>
         <p className="mt-5 max-w-[400px] text-[17px] leading-relaxed text-muted">
-          Book one, or hand us the whole thing. The people who shoot it sit next to the people who design, build and
-          post it.
+          {pages.home.crafts.body}
         </p>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:h-[860px] lg:grid-cols-5 lg:items-end lg:gap-4">

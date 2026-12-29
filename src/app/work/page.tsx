@@ -4,6 +4,7 @@ import { BookCTA } from "@/components/sections/Blocks";
 import { WorkGrid, WorkGridView } from "@/components/sections/WorkGrid";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Section";
+import { pages } from "@/content/pages";
 import { inCategory, projects } from "@/content/projects";
 import { services } from "@/content/services";
 
@@ -11,6 +12,8 @@ export const metadata: Metadata = {
   title: "Work",
   description: "Selected projects in photography, film, motion, web, events, marketing, branding and graphic design.",
 };
+
+const text = pages.work;
 
 export default function WorkPage() {
   // Only offer services that have work to show.
@@ -20,9 +23,9 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
-        eyebrow="Selected work"
-        title={"Bringing brands\nto life"}
-        intro="A selection of identities, graphic design, shoots, films, websites and campaigns made by the crentive team."
+        eyebrow={text.eyebrow}
+        title={text.title}
+        intro={text.intro}
       />
       <Container className="py-24">
         {/* The filter reads the URL, so it renders after the static grid. */}
@@ -30,7 +33,7 @@ export default function WorkPage() {
           <WorkGrid projects={projects} filters={filters} />
         </Suspense>
       </Container>
-      <BookCTA title="Your project next" eyebrow="Have something in mind?" />
+      <BookCTA title={text.ctaTitle} eyebrow={text.ctaEyebrow} />
     </>
   );
 }

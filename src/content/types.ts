@@ -1,5 +1,6 @@
 /**
- * Content types. They mirror the Prisma models in the website plan
+ * Content types. The content itself is in ./data/*.json, written by the
+ * studio (/studio/). They mirror the Prisma models in the website plan
  * (Service, Package, Project, Product, Testimonial, ClientLogo)
  * so the static files in this folder can later be replaced by database
  * reads without touching the pages.

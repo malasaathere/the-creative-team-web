@@ -17,14 +17,26 @@ npm run dev                  # http://localhost:3000
 
 `npm run build` writes the whole site to `out/` as static files. `npm run lint` checks the code.
 
+## The studio
+
+Open `/studio/` on the site to edit everything without code: contact details, home page, services and prices, work, shop,
+team, quotes and page texts. Publishing makes one commit that touches only `src/content/data/` and `public/images/uploads/`,
+and the site rebuilds itself.
+
+- Access is GitHub's own: publishing needs a fine-grained key with Contents write on this repository, made by the owner.
+  The key is never in this repository. It is stored on the owner's device, encrypted with their password.
+- `public/studio/schema.js` lists what can be edited. When you change a file in `public/studio/`, raise its `?v=` number in
+  `index.html` and `studio.js`.
+- The fields of the JSON files are fixed by `src/content/types.ts`. A new field needs the page, the JSON and the schema.
+
 ## Where things live
 
 | Path | What |
 | --- | --- |
-| `src/content/` | All site content: services, packages, projects, products, team, slogans. Edit these to change copy, prices and images. Text in `[brackets]` is a placeholder. |
+| `src/content/data/` | All site content as JSON, written by the studio. Text in `[brackets]` is a placeholder. The `.ts` files beside it load and type it. |
 | `src/app/` | Pages: home, `services/[slug]`, `packages`, `work/[slug]`, `shop/[slug]`, `about`, `contact`, `book`, `privacy`, `terms`. |
 | `src/lib/inquiry.ts` | Checks and sends the enquiry form (contact, booking request, shop order request). |
-| `src/content/home.ts` | Pictures and links for the home page sections. |
+| `public/studio/` | The studio: plain HTML, CSS and JavaScript, no build step. |
 | `src/components/home/` | Home page sections: hero ring, services staircase, work gallery, website fan, client arch. |
 | `src/components/sections/` | Shared sections: service rows, work grid, CTA. |
 | `src/components/motion/` | Smooth scroll, scroll reveals, cursor, magnetic button. |

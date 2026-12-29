@@ -1,10 +1,10 @@
 # Images
 
-Every image on the site is referenced from the content files in `src/content/`. Until a file
+Every image on the site is referenced from the content files in `src/content/data/`. Until a file
 is added, a branded placeholder with a [label] is shown in its place.
 
 To add one: drop the file in this folder (JPG or WebP, around 2000 px on the long side), then
-set `src` on the matching entry, for example in `src/content/projects.ts`:
+set `src` on the matching entry, for example in `src/content/data/projects.json` (or use the studio, which does both):
 
     cover: { src: "/images/work/crentive-rebrand.jpg", alt: "crentive 3D logo signage" },
 
