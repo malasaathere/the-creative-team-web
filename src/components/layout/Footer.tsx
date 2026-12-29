@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { Lines } from "../ui/Lines";
 import { Wordmark } from "./Wordmark";
 
 const studio = [
@@ -9,7 +10,7 @@ const studio = [
   { label: "Shop", href: "/shop" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
-];
+].filter((l) => l.href !== "/shop" || site.show.shop);
 
 const icons: Record<string, React.ReactNode> = {
   Instagram: (
@@ -20,6 +21,20 @@ const icons: Record<string, React.ReactNode> = {
     </>
   ),
   TikTok: <path d="M13.5 4v11.2a3.6 3.6 0 1 1-3.6-3.6M13.5 4c.3 2.8 2.2 4.6 5 4.8" />,
+  Facebook: <path d="M14.5 8.2H17V4.5h-2.6c-2.4 0-3.9 1.6-3.9 4V11H8v3.6h2.5v6h3.7v-6H17l.5-3.6h-3.3V9.2c0-.6.1-1 .3-1Z" />,
+  LinkedIn: (
+    <>
+      <path d="M5.5 10v9M10.5 19v-9M10.5 14c0-2.4 1.5-4 3.8-4s3.7 1.5 3.7 4v5" />
+      <path d="M5.5 6h.01" />
+    </>
+  ),
+  YouTube: (
+    <>
+      <rect x="3" y="5.5" width="18" height="13" rx="4" />
+      <path d="M10.5 9.5v5l4-2.5Z" />
+    </>
+  ),
+  WhatsApp: <path d="M4 20l1.2-4A8 8 0 1 1 8.3 19ZM9 9c0 3.3 2.7 6 6 6l1-1.8-2-1-1 .8c-.9-.4-1.6-1.1-2-2l.8-1-1-2Z" />,
 };
 
 const round =
@@ -38,12 +53,10 @@ export function Footer() {
         <div className="flex flex-wrap items-start justify-between gap-10">
           <div>
             <p className="font-display text-[clamp(32px,3.4vw,46px)] leading-[1.05] font-semibold tracking-[-0.035em]">
-              One team.
-              <br />
-              <span className="text-[#858C9A]">Every angle.</span>
+              <Lines text={site.footer.title} grey />
             </p>
             <p className="mt-4.5 max-w-[340px] text-base leading-relaxed text-muted">
-              Photo, film, graphic design, web, events and marketing under one roof.
+              {site.footer.text}
             </p>
           </div>
           <nav aria-label="Studio" className="grid grid-cols-2 gap-x-10 font-medium">

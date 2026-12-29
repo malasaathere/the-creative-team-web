@@ -1,0 +1,53 @@
+{
+  "team": [
+    {
+      "name": "[Name]",
+      "role": "Creative Director",
+      "photo": {
+        "alt": "",
+        "placeholder": "Team photo"
+      }
+    },
+    {
+      "name": "[Name]",
+      "role": "Lead Designer",
+      "photo": {
+        "alt": "",
+        "placeholder": "Team photo"
+      }
+    },
+    {
+      "name": "[Name]",
+      "role": "Photographer & Filmmaker",
+      "photo": {
+        "alt": "",
+        "placeholder": "Team photo"
+      }
+    },
+    {
+      "name": "[Name]",
+      "role": "Web Developer",
+      "photo": {
+        "alt": "",
+        "placeholder": "Team photo"
+      }
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "[A real quote from a photography or film client, one or two sentences.]",
+      "name": "[Client name]",
+      "role": "[Role, company]"
+    },
+    {
+      "quote": "[A real quote from an event client, one or two sentences.]",
+      "name": "[Client name]",
+      "role": "[Role, company]"
+    },
+    {
+      "quote": "[A real quote from a branding or website client, one or two sentences.]",
+      "name": "[Client name]",
+      "role": "[Role, company]"
+    }
+  ]
+}

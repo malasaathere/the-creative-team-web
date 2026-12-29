@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pages } from "@/content/pages";
 import type { MediaRef, Service } from "@/content/types";
 import { vars } from "@/lib/utils";
 import { Magnetic } from "../motion/Magnetic";
@@ -66,8 +67,8 @@ export function ServiceRows({ services }: { services: Service[] }) {
 
 export function BookCTA({
   eyebrow,
-  title = "Let\u2019s create",
-  body = "Tell us what you\u2019re planning. A photo shoot, a launch, a wedding, a website, or all of it.",
+  title = pages.cta.title,
+  body = pages.cta.body,
 }: {
   eyebrow?: string;
   title?: string;
@@ -76,7 +77,7 @@ export function BookCTA({
   return (
     <section className="px-2 sm:px-4">
       <div className="on-dark relative flex min-h-[600px] items-center justify-center overflow-hidden rounded-[28px] bg-black text-center lg:rounded-[36px]">
-        <Media media={{ src: "/images/placeholders/motion.jpg", alt: "", position: "50% 48%" }} sizes="100vw" />
+        <Media media={pages.cta.photo} sizes="100vw" />
         <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
         <div className="relative px-6 py-20">
           {eyebrow ? <p className="mb-5 text-[15px] font-semibold">{eyebrow}</p> : null}

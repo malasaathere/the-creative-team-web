@@ -1,6 +1,8 @@
 import { arch } from "@/content/home";
+import { pages } from "@/content/pages";
 import type { Testimonial } from "@/content/types";
 import { cn } from "@/lib/utils";
+import { Lines } from "../ui/Lines";
 import { Media } from "../ui/Media";
 
 const drop = ["lg:mt-11", "lg:mt-5", "lg:mt-11", "", "", "lg:mt-11", "lg:mt-5", "lg:mt-11"];
@@ -23,9 +25,7 @@ export function ClientArch({ quotes }: { quotes: Testimonial[] }) {
           ))}
         </div>
         <h2 className="mt-9 text-center text-[clamp(30px,4.2vw,58px)] leading-[1.04] font-semibold tracking-[-0.04em] lg:absolute lg:top-[342px] lg:left-1/2 lg:mt-0 lg:w-[48%] lg:-translate-x-1/2">
-          Kind words from
-          <br />
-          <span className="text-[#858C9A]">people we made it with</span>
+          <Lines text={pages.home.quotes.title} grey />
         </h2>
       </div>
       <div className="mt-14 grid gap-12 md:grid-cols-3">

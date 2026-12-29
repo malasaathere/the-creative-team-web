@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -42,5 +43,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # While Settings > Pages > Source is "Deploy from a branch", GitHub also publishes the README over the
+      # site on every push. Let that finish first, so the real site always goes up last.
+      - name: Wait for GitHub's own branch build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 60); do
+            left=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed")] | length') || left=0
+            [ "$left" = 0 ] && break
+            sleep 5
+          done
       - id: deployment
         uses: actions/deploy-pages@v5

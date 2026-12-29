@@ -5,6 +5,7 @@ import { PackageCard } from "@/components/ui/Cards";
 import { Faq } from "@/components/ui/Faq";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, Eyebrow } from "@/components/ui/Section";
+import { pages } from "@/content/pages";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
@@ -12,26 +13,15 @@ export const metadata: Metadata = {
   description: "Three packages for each of our nine services, with starting prices in LKR.",
 };
 
-const faqs = [
-  {
-    q: "Are these final prices?",
-    a: "They are starting prices. We confirm the exact price in writing after a short call about your project.",
-  },
-  {
-    q: "Can I mix services?",
-    a: "Yes. Many clients combine design, photo and video. Ask for a custom quote and we'll bundle them.",
-  },
-  { q: "Do I pay up front?", a: "[Your payment terms, for example: 50% to start and 50% on delivery.]" },
-  { q: "How do I pay?", a: "Bank transfer or cash. Online card payments are coming soon." },
-];
+const text = pages.packages;
 
 export default function PackagesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Packages"
-        title={"Simple packages\nfor every stage"}
-        intro="Pick a starting point for any service. Every package can be adjusted, and the middle one is where most clients land."
+        eyebrow={text.eyebrow}
+        title={text.title}
+        intro={text.intro}
       >
         <nav aria-label="Jump to service" className="flex flex-wrap gap-2">
           {services.map((s) => (
@@ -70,9 +60,9 @@ export default function PackagesPage() {
       ))}
 
       <div className="pt-12">
-        <Faq items={faqs} />
+        <Faq items={text.faqs} />
       </div>
-      <BookCTA title="Let's talk it through" eyebrow="Not sure which package fits?" />
+      <BookCTA title={text.ctaTitle} eyebrow={text.ctaEyebrow} />
     </>
   );
 }
