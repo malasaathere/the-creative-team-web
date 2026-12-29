@@ -1,11 +1,9 @@
 import Link from "next/link";
-import type { MediaRef, Service, Stat } from "@/content/types";
+import type { MediaRef, Service } from "@/content/types";
 import { vars } from "@/lib/utils";
-import { Counter } from "../motion/Counter";
 import { Magnetic } from "../motion/Magnetic";
 import { Media } from "../ui/Media";
 import { Arrow, PillLink } from "../ui/PillLink";
-import { Container } from "../ui/Section";
 
 /* ------------------------------------------------------- B&W photo trio */
 
@@ -61,26 +59,6 @@ export function ServiceRows({ services }: { services: Service[] }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-/* ------------------------------------------------------- Numbers */
-
-export function Stats({ stats }: { stats: Stat[] }) {
-  return (
-    <Container className="relative z-[2] py-10 lg:pb-20">
-      <dl className="grid grid-cols-2 gap-x-5 gap-y-10 border-t border-line pt-12 md:grid-cols-4">
-        {stats.map((s, i) => (
-          <div key={s.label} data-reveal style={vars({ "--i": i })} className="flex flex-col-reverse">
-            <dt className="mt-1.5 text-[15px] text-muted">{s.label}</dt>
-            <dd className="font-display text-[clamp(44px,5vw,64px)] leading-none font-semibold tracking-[-0.04em]">
-              <Counter value={s.value} placeholder={s.label.startsWith("Years") ? "[0]" : "[00]"} />
-              {s.suffix ? <span className="text-blue">{s.suffix}</span> : null}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Container>
   );
 }
 

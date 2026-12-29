@@ -21,13 +21,13 @@ npm run dev                  # http://localhost:3000
 
 | Path | What |
 | --- | --- |
-| `src/content/` | All site content: services, packages, projects, products, team, awards, slogans. Edit these to change copy, prices and images. Text in `[brackets]` is a placeholder. |
+| `src/content/` | All site content: services, packages, projects, products, team, slogans. Edit these to change copy, prices and images. Text in `[brackets]` is a placeholder. |
 | `src/app/` | Pages: home, `services/[slug]`, `packages`, `work/[slug]`, `shop/[slug]`, `about`, `contact`, `book`, `privacy`, `terms`. |
 | `src/lib/inquiry.ts` | Checks and sends the enquiry form (contact, booking request, shop order request). |
 | `src/content/home.ts` | Pictures and links for the home page sections. |
 | `src/components/home/` | Home page sections: hero ring, services staircase, work gallery, website fan, client arch. |
-| `src/components/sections/` | Shared sections: service rows, stats, awards list, work grid, CTA. |
-| `src/components/motion/` | Smooth scroll, scroll reveals, cursor, magnetic button, counters. |
+| `src/components/sections/` | Shared sections: service rows, work grid, CTA. |
+| `src/components/motion/` | Smooth scroll, scroll reveals, cursor, magnetic button. |
 | `src/app/globals.css` | Brand tokens (colours, fonts, radii) and the shared motion utilities. |
 | `public/images`, `public/brand` | Photos and logo. See the README in each folder. |
 

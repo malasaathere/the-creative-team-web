@@ -1,4 +1,4 @@
-import type { Award, MediaRef, Stat, TeamMember, Testimonial } from "./types";
+import type { MediaRef, TeamMember, Testimonial } from "./types";
 
 export const site = {
   name: "The crentive Team",
@@ -41,25 +41,6 @@ export const behindTheWork: MediaRef[] = [
   { src: "/images/brand/mountain.jpg", alt: "Climbers below a moonlit mountain peak", position: "62% 50%" },
   { src: "/images/brand/signage.jpg", alt: "crentive logo as 3D signage on a concrete wall" },
   { src: "/images/brand/cards.jpg", alt: "Black crentive business cards" },
-];
-
-export const stats: Stat[] = [
-  { value: null, suffix: "+", label: "Projects delivered" },
-  { value: null, suffix: "+", label: "Brands we work with" },
-  { value: 9, label: "Crafts under one roof" },
-  { value: null, label: "Years creating together" },
-];
-
-export const awards: Award[] = [
-  {
-    kind: "Studio",
-    title: "A new chapter: The crentive Team",
-    year: "2026",
-    media: { alt: "The crentive mark on a blue gradient", placeholder: "crentive mark" },
-  },
-  { kind: "Award", title: "[Award or feature name]", year: "[Year]", media: { alt: "", placeholder: "Award" } },
-  { kind: "Feature", title: "[Press or exhibition]", year: "[Year]", media: { alt: "", placeholder: "Feature" } },
-  { kind: "Milestone", title: "[Milestone]", year: "[Year]", media: { alt: "", placeholder: "Milestone" } },
 ];
 
 export const testimonials: Testimonial[] = [
