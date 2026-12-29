@@ -1,6 +1,6 @@
 /**
  * Content types. They mirror the Prisma models in the website plan
- * (Service, Package, Project, Product, Testimonial, Award, ClientLogo)
+ * (Service, Package, Project, Product, Testimonial, ClientLogo)
  * so the static files in this folder can later be replaced by database
  * reads without touching the pages.
  *
@@ -89,6 +89,4 @@ export type Product = {
 };
 
 export type Testimonial = { quote: string; name: string; role: string };
-export type Award = { kind: string; title: string; year: string; media: MediaRef };
-export type Stat = { value: number | null; suffix?: string; label: string };
 export type TeamMember = { name: string; role: string; photo: MediaRef };

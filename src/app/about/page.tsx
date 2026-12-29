@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { AwardsList } from "@/components/sections/AwardsList";
-import { BookCTA, PhotoTrio, Stats } from "@/components/sections/Blocks";
+import { BookCTA, PhotoTrio } from "@/components/sections/Blocks";
 import { Media } from "@/components/ui/Media";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, Eyebrow, SectionHeader } from "@/components/ui/Section";
-import { awards, behindTheWork, site, stats, team, values } from "@/content/site";
+import { behindTheWork, site, team, values } from "@/content/site";
 import { vars } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -72,10 +71,8 @@ export default function AboutPage() {
         </div>
       </Container>
 
-      <Stats stats={stats} />
-
       {/* TEAM */}
-      <Container className="py-24">
+      <Container className="pt-6 pb-24">
         <SectionHeader
           eyebrow="The team"
           title="The people behind the work"
@@ -98,18 +95,6 @@ export default function AboutPage() {
 
       <Container className="pb-20">
         <PhotoTrio photos={behindTheWork} />
-      </Container>
-
-      <Container className="py-20">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <Eyebrow>Proud moments</Eyebrow>
-            <h2 className="text-[clamp(32px,3.6vw,48px)] leading-[1.06] font-bold tracking-[-0.03em]" data-reveal>
-              Milestones we&apos;re proud of
-            </h2>
-          </div>
-          <AwardsList awards={awards} />
-        </div>
       </Container>
 
       <BookCTA title="Work with us" />
