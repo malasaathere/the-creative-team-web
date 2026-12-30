@@ -68,8 +68,8 @@
         "priceFrom": null,
         "blurb": "A short session for headshots or a few products.",
         "features": [
-          "[Length] hour session",
-          "[00] edited photos",
+          "Short session",
+          "Edited photos",
           "Online gallery"
         ],
         "cta": "Book Mini"
@@ -80,8 +80,8 @@
         "priceFrom": null,
         "blurb": "Enough time for a team, a space and a story.",
         "features": [
-          "[Length] hour session",
-          "[00] edited photos",
+          "Half-day session",
+          "Edited photos",
           "2 locations",
           "Online gallery"
         ],
@@ -90,16 +90,14 @@
       },
       {
         "id": "photo-full",
-        "name": "Full day / event",
-        "priceFrom": null,
-        "blurb": "Complete coverage from arrival to last dance.",
+        "name": "Final-day photography",
+        "priceFrom": 85000,
+        "blurb": "Complete coverage of your event day.",
         "features": [
-          "Full day coverage",
-          "[00]+ edited photos",
-          "Second photographer",
-          "Highlights within 48 hours"
+          "2 photographers",
+          "300 edited photos"
         ],
-        "cta": "Book Full day"
+        "cta": "Book Final-day photography"
       }
     ],
     "faqs": [
@@ -109,7 +107,7 @@
       },
       {
         "q": "Do you travel for shoots?",
-        "a": "[Your travel policy.]"
+        "a": "Yes. Travel outside Colombo is quoted separately."
       },
       {
         "q": "Can I reschedule a booking?",
@@ -186,16 +184,28 @@
     "packages": [
       {
         "id": "video-reel",
-        "name": "Reel",
-        "priceFrom": null,
+        "name": "Promotion reel",
+        "priceFrom": 10000,
         "blurb": "One short vertical video for social.",
         "features": [
-          "Up to 60 seconds",
-          "Half-day shoot",
-          "Music and captions",
-          "1 round of changes"
+          "Up to 30 seconds",
+          "Vertical",
+          "Captions and music"
         ],
-        "cta": "Book Reel"
+        "cta": "Book Promotion reel"
+      },
+      {
+        "id": "video-event",
+        "name": "Final-day video",
+        "priceFrom": 70000,
+        "blurb": "Your event day, filmed and cut for social.",
+        "features": [
+          "2 videographers",
+          "1-minute highlight video",
+          "Three 30-second reels"
+        ],
+        "highlighted": true,
+        "cta": "Book Final-day video"
       },
       {
         "id": "video-film",
@@ -208,21 +218,7 @@
           "Colour grade and sound mix",
           "3 social cut-downs"
         ],
-        "highlighted": true,
         "cta": "Book Brand film"
-      },
-      {
-        "id": "video-doc",
-        "name": "Documentary",
-        "priceFrom": null,
-        "blurb": "Longer, researched stories with interviews.",
-        "features": [
-          "Research and interviews",
-          "Multi-day shoot",
-          "Colour grade and sound mix",
-          "A dedicated producer"
-        ],
-        "cta": "Talk to us"
       }
     ],
     "faqs": [
@@ -303,43 +299,41 @@
     ],
     "packages": [
       {
-        "id": "design-starter",
-        "name": "Starter",
-        "priceFrom": null,
-        "blurb": "For one piece you need done well.",
+        "id": "design-template",
+        "name": "Template flyer",
+        "priceFrom": 3000,
+        "blurb": "A set layout with your new details.",
         "features": [
-          "1 design, such as a poster or flyer",
-          "2 rounds of changes",
-          "Print and screen files"
+          "1 flyer, 1080 × 1350 px",
+          "Set layout, new details",
+          "2 revision rounds"
         ],
-        "cta": "Book Starter"
+        "cta": "Book Template flyer"
       },
       {
-        "id": "design-pro",
-        "name": "Pro",
-        "priceFrom": null,
-        "blurb": "A matching set for a launch, an event or a season.",
+        "id": "design-flyer",
+        "name": "Artist-reveal flyer",
+        "priceFrom": 6000,
+        "blurb": "A custom design for each artist.",
         "features": [
-          "Up to 5 matching designs",
-          "Social media sizes included",
-          "3 rounds of changes",
-          "Help with your printer"
+          "1 custom flyer, 1080 × 1350 px",
+          "Made for one artist",
+          "2 revision rounds"
         ],
         "highlighted": true,
-        "cta": "Book Pro"
+        "cta": "Book Artist-reveal flyer"
       },
       {
-        "id": "design-studio",
-        "name": "Studio",
-        "priceFrom": null,
-        "blurb": "Ongoing design for teams that always need something.",
+        "id": "design-logo",
+        "name": "Concert logo",
+        "priceFrom": 15000,
+        "blurb": "A logo that sets the look of your whole show.",
         "features": [
-          "Designs every month",
-          "Editable templates for your team",
-          "Photos to go with the designs",
-          "A dedicated designer"
+          "3 concepts to choose from",
+          "2 revision rounds",
+          "Print and web files"
         ],
-        "cta": "Talk to us"
+        "cta": "Book Concert logo"
       }
     ],
     "faqs": [
@@ -559,7 +553,7 @@
         "priceFrom": null,
         "blurb": "A full website you can edit yourself.",
         "features": [
-          "Up to [00] pages",
+          "Several pages",
           "Content admin",
           "Scroll animations",
           "3 months of support"
@@ -903,7 +897,7 @@
         "priceFrom": null,
         "blurb": "A steady presence on one platform.",
         "features": [
-          "[00] posts a month",
+          "Posts every month",
           "1 platform",
           "Captions and hashtags",
           "Monthly report"
@@ -916,7 +910,7 @@
         "priceFrom": null,
         "blurb": "Posts, reels and community on two platforms.",
         "features": [
-          "[00] posts + [0] reels a month",
+          "Posts and reels every month",
           "2 platforms",
           "Community replies",
           "Ad management"

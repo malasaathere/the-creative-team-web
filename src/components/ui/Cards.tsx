@@ -20,8 +20,14 @@ export function PackageCard({ pkg, href, index = 0 }: { pkg: Package; href: stri
         {hi ? <span className="rounded-full bg-[#0066DB] px-3 py-1.5 text-xs font-semibold text-white">Most popular</span> : null}
       </div>
       <p className="font-display text-[40px] leading-none font-semibold tracking-[-0.03em]">
-        <span className="font-sans text-[15px] font-medium tracking-normal text-muted">from LKR </span>
-        {formatLKR(pkg.priceFrom)}
+        {pkg.priceFrom === null ? (
+          <span className="text-[26px] tracking-[-0.02em]">Ask for a quote</span>
+        ) : (
+          <>
+            <span className="font-sans text-[15px] font-medium tracking-normal text-muted">LKR </span>
+            {formatLKR(pkg.priceFrom)}
+          </>
+        )}
       </p>
       <p className="text-[15px] leading-normal text-muted">{pkg.blurb}</p>
       <ul className="flex flex-grow flex-col gap-3 border-t border-line pt-5 text-[15px] text-soft">

@@ -1,6 +1,6 @@
 // The studio: edit everything on the website. Nothing here changes the site until Publish.
 import * as gh from "./github.js?v=2";
-import { sections, SOCIAL } from "./schema.js?v=2";
+import { sections, SOCIAL } from "./schema.js?v=3";
 
 const $ = (id) => document.getElementById(id);
 /** el("button", { class: "btn", onclick }, "Text", child) */
