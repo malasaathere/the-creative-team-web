@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookCTA } from "@/components/sections/Blocks";
+import { Campaign } from "@/components/sections/Campaign";
 import { PackageCard } from "@/components/ui/Cards";
 import { Faq } from "@/components/ui/Faq";
 import { PageHero } from "@/components/ui/PageHero";
@@ -10,7 +11,7 @@ import { services } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Packages",
-  description: "Three packages for each of our nine services, with starting prices in LKR.",
+  description: "Three packages for each of our nine services, plus concert campaign packages, with prices in LKR.",
 };
 
 const text = pages.packages;
@@ -24,6 +25,9 @@ export default function PackagesPage() {
         intro={text.intro}
       >
         <nav aria-label="Jump to service" className="flex flex-wrap gap-2">
+          <a href="#concerts" className="rounded-full border border-line-strong px-3.5 py-2 text-[13px] transition-colors hover:bg-text/5">
+            Concerts
+          </a>
           {services.map((s) => (
             <a
               key={s.slug}
@@ -35,6 +39,8 @@ export default function PackagesPage() {
           ))}
         </nav>
       </PageHero>
+
+      <Campaign />
 
       {services.map((s) => (
         <section key={s.slug} id={s.slug} className="scroll-mt-24">
