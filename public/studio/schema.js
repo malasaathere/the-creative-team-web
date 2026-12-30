@@ -48,6 +48,16 @@ export const sections = [
       group("Story", [{ t: "paras", k: "body", label: "Text", hint: "Leave an empty line between paragraphs." }]),
       group("Gallery", [{ t: "pics", k: "gallery", label: "" }]),
     ] },
+  { id: "albums", title: "Albums", page: "albums/", list: "albums", one: "album", min: 0, intro: "Photo albums people can view and download on your website. The files stay in your Google Drive: put an album’s photos in one folder and paste its link here. Photos you add to that folder later show up by themselves.",
+    cover: (a) => a.cover, name: (a) => a.title, meta: (a) => [a.date, a.listed ? "" : "Only with the link"].filter(Boolean).join(" · "), page1: (a) => `albums/${a.slug}/`,
+    fresh: () => ({ slug: "", title: "", date: "", summary: "", folder: "", cover: { alt: "" }, listed: true, download: true }),
+    fields: [
+      group("Album", [text("title", "Title", { need: true }), text("folder", "Google Drive folder link", { need: true, kind: "drive", place: "https://drive.google.com/drive/folders/…", hint: "In Google Drive, press Share on the folder, set General access to “Anyone with the link” and Viewer, then Copy link. Folders inside it become chapters of the album." }),
+        text("date", "Date", { place: "12 December 2026" }), area("summary", "Short text")]),
+      group("Who sees it", [{ t: "check", k: "listed", label: "Show on the Albums page" }, { t: "check", k: "download", label: "Let people download the photos" },
+        { t: "note", text: "Switch the first one off to share an album only by its link. That keeps it out of sight, but it isn’t locked: anyone who has the link can open it, and your website’s files on GitHub are public. Don’t use it for photos that must stay private." }]),
+      group("Cover", [pic("cover", "", { ratio: "4 / 5", noAlt: true, optional: true, hint: "Leave this empty to use the first photo in the folder." })]),
+    ] },
   { id: "services", title: "Services & prices", page: "services/", list: "services", one: "service", fixed: true, intro: "Drag a service to change the order everywhere on the site, or choose one to edit its page, packages and prices.",
     cover: (s) => s.offerings[0].media, name: (s) => s.name, meta: (s, i) => `Service ${String(i + 1).padStart(2, "0")}`, page1: (s) => `services/${s.slug}/`,
     fields: [
@@ -84,6 +94,7 @@ export const sections = [
   { id: "pages", title: "Other pages", intro: "Headings and text at the top of the remaining pages.", fields: [
     group("Services page", [...hero("pages.services"), head("pages.services.stepsTitle", "Heading above the steps"), steps("pages.services.steps", "Steps")], { fold: true }),
     group("Work page", [...hero("pages.work"), text("pages.work.ctaEyebrow", "Line above the banner"), head("pages.work.ctaTitle", "Banner heading", { rows: 1, hint: "" })], { fold: true }),
+    group("Albums page", hero("pages.albums"), { fold: true }),
     group("Packages page", [...hero("pages.packages"), faqs("pages.packages.faqs"), text("pages.packages.ctaEyebrow", "Line above the banner"), head("pages.packages.ctaTitle", "Banner heading", { rows: 1, hint: "" })], { fold: true }),
     group("Shop page", [...hero("pages.shop"), steps("pages.shop.steps", "Steps")], { fold: true }),
     group("Contact page", hero("pages.contact"), { fold: true }),

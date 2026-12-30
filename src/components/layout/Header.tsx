@@ -3,21 +3,28 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { mainNav, site } from "@/content/site";
+import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { PillLink } from "../ui/PillLink";
 import { Logo } from "./Logo";
 
 /**
- * Fixed header: logo, five links, "Book a session". Hides when scrolling down,
+ * Fixed header: logo, main links, "Book a session". Hides when scrolling down,
  * returns when scrolling up. On phones the menu opens full screen with the
  * links rising one by one.
  */
-export function Header() {
+export function Header({ nav }: { nav: { label: string; href: string }[] }) {
   const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // Bars that stick to the top of a page make room for the header while it shows.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.header = hidden ? "away" : "shown";
+    root.style.setProperty("--header", `${document.querySelector("header")?.offsetHeight ?? 80}px`);
+  }, [hidden]);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -72,7 +79,7 @@ export function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden rounded-full border border-line bg-surface px-2.5 text-[15px] font-medium lg:flex">
-            {mainNav.map((l) => (
+            {nav.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
@@ -131,7 +138,7 @@ export function Header() {
           style={{ background: "radial-gradient(circle, rgba(0,120,255,0.16), transparent 65%)" }}
         />
         <nav aria-label="Mobile" className="relative flex flex-col gap-1">
-          {[...mainNav, { label: "Contact", href: "/contact" }].map((l, i) => (
+          {[...nav, { label: "Contact", href: "/contact" }].map((l, i) => (
             <span key={l.href} className="mask-line">
               <Link
                 href={l.href}

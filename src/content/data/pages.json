@@ -64,6 +64,11 @@
     "ctaEyebrow": "Have something in mind?",
     "ctaTitle": "Your project next"
   },
+  "albums": {
+    "eyebrow": "Albums",
+    "title": "Your moments,\nready to keep",
+    "intro": "Browse our photo albums and download the ones you love, straight from here."
+  },
   "packages": {
     "eyebrow": "Packages",
     "title": "Simple packages\nfor every stage",
