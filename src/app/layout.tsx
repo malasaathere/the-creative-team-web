@@ -6,6 +6,7 @@ import { Cursor } from "@/components/motion/Cursor";
 import { Intro, introScript } from "@/components/motion/Intro";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { mainNav } from "@/content/nav";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -61,7 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body id="top">
         <Intro />
-        <Header />
+        <Header nav={mainNav} />
         <main id="main">{children}</main>
         <Footer />
         <SmoothScroll />

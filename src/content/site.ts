@@ -22,13 +22,5 @@ export const site = {
   year: "2026",
 };
 
-export const mainNav = [
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Packages", href: "/packages" },
-  { label: "Shop", href: "/shop" },
-  { label: "About", href: "/about" },
-].filter((l) => l.href !== "/shop" || site.show.shop);
-
 export const testimonials = people.testimonials as Testimonial[];
 export const team = people.team as TeamMember[];

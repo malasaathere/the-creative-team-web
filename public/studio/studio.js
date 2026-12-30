@@ -1,6 +1,6 @@
 // The studio: edit everything on the website. Nothing here changes the site until Publish.
-import * as gh from "./github.js?v=1";
-import { sections, SOCIAL } from "./schema.js?v=1";
+import * as gh from "./github.js?v=2";
+import { sections, SOCIAL } from "./schema.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 /** el("button", { class: "btn", onclick }, "Text", child) */
@@ -117,7 +117,7 @@ const mark = (input) => { const v = /\[[^\]]+\]/.test(input.value); input.classL
 function grow(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
 function box(f, value, put, o = {}) {
   const key = {};
-  const t = el(o.area ? "textarea" : "input", { ...(o.area ? { rows: f.rows || 3 } : { type: f.kind || "text" }), placeholder: f.place, inputmode: o.mode, "aria-label": f.label ? null : o.name, value,
+  const t = el(o.area ? "textarea" : "input", { ...(o.area ? { rows: f.rows || 3 } : { type: f.kind === "drive" ? "url" : f.kind || "text" }), placeholder: f.place, inputmode: o.mode, "aria-label": f.label ? null : o.name, value,
     oninput: () => { edit(() => put(t.value), key); mark(t); if (o.area) grow(t); t.closest(".item")?.dispatchEvent(new Event("rename")); }, onblur: () => { lastKey = null; } });
   mark(t);
   if (o.area) requestAnimationFrame(() => t.isConnected && grow(t));
@@ -146,6 +146,7 @@ const draws = {
   })),
   check: (f, o) => el("label", { class: "check" }, el("input", { type: "checkbox", role: "switch", checked: !!get(o, f.k), onchange: (e) => edit(() => set(o, f.k, e.target.checked)) }), el("span", {}, f.label)),
   pic: (f, o) => picture(f, get(o, f.k)),
+  note: (f) => el("p", { class: "soft" }, f.text),
   pics: (f, o) => many({ ...f, one: "picture", name: "alt", grid: true, fields: [{ t: "pic", k: "", label: "", ratio: f.ratio, fixed: f.fixed }], fresh: { alt: "", placeholder: "Photo" } }, o),
   arch: (f, o) => el("div", { class: "field" }, el("span", { class: "lab" }, f.label), el("div", { class: "items is-grid" }, get(o, f.k).flat().map((m) => el("div", { class: "item" }, picture({ fixed: true, ratio: "3 / 4" }, m))))),
   items: (f, o) => many(f, o),
@@ -231,7 +232,7 @@ function todo() {
     const c = { text: 0, price: 0, photo: 0 };
     walk(fields, o, (f, v) => {
       if (f.t === "price" && v == null) c.price++;
-      else if (f.t === "pic") { if (!v?.src || standIn(v)) c.photo++; }
+      else if (f.t === "pic") { if ((!v?.src && !f.optional) || standIn(v)) c.photo++; }
       else for (const x of [v].flat()) if (typeof x === "string" && /\[[^\]]+\]/.test(x)) c.text++;
     });
     return { s, i, name, c, all: c.text + c.price + c.photo };
@@ -243,14 +244,17 @@ function problems() {
     const say = (why) => out.push({ s, i, why: `${name}: ${why}` });
     if (f.need && !String(v ?? "").trim()) say(`“${f.label}” is empty.`);
     else if (f.kind === "url" && !/^https?:\/\/[^\s]+\.[^\s]+/.test(v)) say("a link should start with https://");
+    else if (f.kind === "drive" && !/^https:\/\/drive\.google\.com\/.*(folders\/|[?&]id=)[\w-]{10,}/.test(v)) say("paste the link of a Google Drive folder. It has “/folders/” in it.");
     else if (f.kind === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) say("the email address doesn’t look right.");
   });
   return out;
 }
 /** New projects and products get their address from their name; the address then stays the same. */
 function tidy() {
-  for (const [list, name] of [["projects", "title"], ["products", "name"]]) for (const x of doc[list]) if (!x.slug && x[name].trim()) {
-    const b = x[name].toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || list.slice(0, -1) + "-" + uid();
+  for (const [list, name] of [["projects", "title"], ["albums", "title"], ["products", "name"]]) for (const x of doc[list]) if (!x.slug && x[name].trim()) {
+    let b = x[name].toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || list.slice(0, -1) + "-" + uid();
+    // An album that isn't listed gets an address nobody can guess.
+    if (x.listed === false) b += "-" + uid();
     let s = b; for (let k = 2; doc[list].some((y) => y !== x && y.slug === s); k++) s = `${b}-${k}`;
     x.slug = s;
   }
@@ -308,7 +312,7 @@ function listOf(s) {
     return li;
   });
   return [el("div", { class: "top" }, el("h1", {}, s.title), site(s.page)), el("p", { class: "intro" }, s.intro), ...(s.before || []).map((f) => draws.group(f, doc)),
-    el("ul", { class: "cards" }, cards, s.fixed ? null : el("li", {}, el("button", { type: "button", class: "new", onclick: () => { edit(() => list.unshift(s.fresh())); go(s, 0); } }, el("b", { "aria-hidden": "true" }, "+"), `Add a ${s.one}`)))];
+    el("ul", { class: "cards" }, cards, s.fixed ? null : el("li", {}, el("button", { type: "button", class: "new", onclick: () => { edit(() => list.unshift(s.fresh())); go(s, 0); } }, el("b", { "aria-hidden": "true" }, "+"), `Add ${/^[aeiou]/.test(s.one) ? "an" : "a"} ${s.one}`)))];
 }
 function start() {
   const list = todo().filter((x) => x.all), sum = (k) => list.reduce((a, x) => a + x.c[k], 0);
@@ -331,7 +335,7 @@ async function restore(v) {
     toast("Getting that version…");
     const was = await gh.version(v.sha);
     for (const [p, id] of was.files) if (p.startsWith("public/images/uploads/")) old.set(p, id);
-    edit(() => { doc = was.doc; }); draw(); toast("That version is back in the studio. Publish to put it on the site.", true);
+    edit(() => { doc = fill(was.doc, doc); }); draw(); toast("That version is back in the studio. Publish to put it on the site.", true);
   } catch { toast("That version is too old to bring back here."); }
 }
 
@@ -351,7 +355,15 @@ function rebase(now) {
   for (const f of gh.FILES) if (!mine.has(f)) doc[f] = now.doc[f];
   return both;
 }
-const partName = { site: "Contact & links", home: "Home page pictures", services: "Services & prices", projects: "Work", products: "Shop", people: "Team & quotes", pages: "Page texts" };
+/** Parts added to the studio since `mine` was saved, taken from `now`. */
+function fill(mine, now) {
+  for (const f of Object.keys(now)) {
+    if (!(f in mine)) mine[f] = structuredClone(now[f]);
+    else if (!Array.isArray(now[f])) for (const k of Object.keys(now[f])) if (!(k in mine[f])) mine[f][k] = structuredClone(now[f][k]);
+  }
+  return Object.fromEntries(gh.FILES.filter((f) => f in mine).map((f) => [f, mine[f]]));
+}
+const partName = { site: "Contact & links", home: "Home page pictures", services: "Services & prices", projects: "Work", albums: "Albums", products: "Shop", people: "Team & quotes", pages: "Page texts" };
 async function settle(now) {
   const both = rebase(now);
   if (both.length) {
@@ -442,7 +454,9 @@ async function begin() {
   doc = now.doc; ids = now.ids; base = texts(now.doc);
   if (draft) {
     doc = draft.doc; ids = draft.ids; base = draft.base; blobs = new Map(draft.blobs); old = new Map(draft.old);
+    for (const f of gh.FILES) if (!(f in doc)) { doc[f] = structuredClone(now.doc[f]); ids[f] = now.ids[f]; base[f] = gh.write(now.doc[f]); }
     if (gh.FILES.some((f) => now.ids[f] !== ids[f])) await settle(structuredClone(now));
+    doc = fill(doc, now.doc);
   }
   $("gate").hidden = true; $("gate").replaceChildren(); $("app").hidden = false; draw();
   if (draft) { save(); toast("Your unpublished changes are back."); }

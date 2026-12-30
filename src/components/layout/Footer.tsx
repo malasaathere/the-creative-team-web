@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { listedAlbums } from "@/content/albums";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { Lines } from "../ui/Lines";
@@ -6,6 +7,7 @@ import { Wordmark } from "./Wordmark";
 
 const studio = [
   { label: "Work", href: "/work" },
+  ...(listedAlbums.length ? [{ label: "Albums", href: "/albums" }] : []),
   { label: "Packages", href: "/packages" },
   { label: "Shop", href: "/shop" },
   { label: "About", href: "/about" },

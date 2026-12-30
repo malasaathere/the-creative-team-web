@@ -1,7 +1,7 @@
 // Who may publish: GitHub decides. The studio can only write with a key made by the owner of the repository.
 // The key stays on this device, locked with the owner's password, and is only ever sent to api.github.com.
 export const OWNER = "malasaathere", REPO = "the-creative-team-web", BRANCH = "main";
-export const DATA = "src/content/data/", FILES = ["site", "home", "services", "projects", "products", "people", "pages"];
+export const DATA = "src/content/data/", FILES = ["site", "home", "services", "projects", "albums", "products", "people", "pages"];
 const PUBLIC = "public", UPLOADS = "public/images/uploads/";
 const API = "https://api.github.com", R = `/repos/${OWNER}/${REPO}`, STORE = "crentive-studio-key", ROUNDS = 600000;
 let key = null;
@@ -81,10 +81,10 @@ async function contentOf(v) {
   const doc = {}, ids = {};
   await Promise.all(FILES.map(async (f) => {
     const id = v.files.get(`${DATA}${f}.json`);
-    if (!id) throw new Error(`“${f}.json” is missing from this version.`);
+    if (!id) return;                                // a part the studio didn't have yet
     ids[f] = id; doc[f] = JSON.parse(await readBlob(id));
   }));
-  return { doc: Object.fromEntries(FILES.map((f) => [f, doc[f]])), ids, files: v.files };
+  return { doc: Object.fromEntries(FILES.filter((f) => f in doc).map((f) => [f, doc[f]])), ids, files: v.files };
 }
 export const load = async () => contentOf(await head());
 export const version = async (sha) => contentOf(await at(sha));

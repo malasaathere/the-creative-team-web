@@ -89,5 +89,20 @@ export type Product = {
   images: MediaRef[];
 };
 
+/** A photo album. The files stay in a Google Drive folder shared with "Anyone with the link". */
+export type Album = {
+  slug: string;
+  title: string;
+  date: string;
+  summary: string;
+  /** Link to the Drive folder. */
+  folder: string;
+  /** Without a `src`, the first photo in the folder is used. */
+  cover: MediaRef;
+  /** Off: the album has its own page but isn't shown on the Albums page or to search engines. */
+  listed: boolean;
+  download: boolean;
+};
+
 export type Testimonial = { quote: string; name: string; role: string };
 export type TeamMember = { name: string; role: string; photo: MediaRef };

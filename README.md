@@ -29,6 +29,15 @@ and the site rebuilds itself.
   `index.html` and `studio.js`.
 - The fields of the JSON files are fixed by `src/content/types.ts`. A new field needs the page, the JSON and the schema.
 
+## Photo albums
+
+Albums are added in the studio with the link of a Google Drive folder that is shared with "Anyone with the link". Visitors'
+browsers read the folder live (`src/lib/drive.ts`), so the files stay in Drive and new photos appear without a new build.
+Downloads are the original files; several at once are packed into a .zip in the browser (`src/lib/zip.ts`).
+
+This needs a Google API key, saved in the repo as the Actions variable `DRIVE_KEY`. Restrict it to the **Google Drive API** and
+to this website's address: it is visible in the site's code by design. Without it, albums open in Google's own small viewer.
+
 ## Where things live
 
 | Path | What |
