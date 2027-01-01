@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookCTA } from "@/components/sections/Blocks";
-import { Campaign } from "@/components/sections/Campaign";
-import { PackageCard } from "@/components/ui/Cards";
+import { PackageCard, QuoteCard } from "@/components/ui/Cards";
 import { Faq } from "@/components/ui/Faq";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, Eyebrow } from "@/components/ui/Section";
@@ -11,10 +10,12 @@ import { services } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Packages",
-  description: "Three packages for each of our nine services, plus concert campaign packages, with prices in LKR.",
+  description: "Photo, video and flyer packages by size, and quotes for everything else we do.",
 };
 
 const text = pages.packages;
+const packaged = services.filter((s) => s.packages.length);
+const quoted = services.filter((s) => !s.packages.length);
 
 export default function PackagesPage() {
   return (
@@ -25,10 +26,7 @@ export default function PackagesPage() {
         intro={text.intro}
       >
         <nav aria-label="Jump to service" className="flex flex-wrap gap-2">
-          <a href="#concerts" className="rounded-full border border-line-strong px-3.5 py-2 text-[13px] transition-colors hover:bg-text/5">
-            Concerts
-          </a>
-          {services.map((s) => (
+          {[...packaged, ...quoted].map((s) => (
             <a
               key={s.slug}
               href={`#${s.slug}`}
@@ -40,9 +38,7 @@ export default function PackagesPage() {
         </nav>
       </PageHero>
 
-      <Campaign />
-
-      {services.map((s) => (
+      {packaged.map((s) => (
         <section key={s.slug} id={s.slug} className="scroll-mt-24">
           <Container className="pt-24">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6" data-reveal>
@@ -64,6 +60,23 @@ export default function PackagesPage() {
           </Container>
         </section>
       ))}
+
+      {quoted.length ? (
+        <section>
+          <Container className="pt-24">
+            <div className="mb-10 max-w-[640px]" data-reveal>
+              <Eyebrow>Get a quote</Eyebrow>
+              <h2 className="text-[clamp(30px,3.4vw,48px)] leading-[1.05] font-bold tracking-[-0.03em]">{text.quoteTitle}</h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-soft">{text.quoteIntro}</p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {quoted.map((s, i) => (
+                <QuoteCard key={s.slug} service={s} index={i % 3} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       <div className="pt-12">
         <Faq items={text.faqs} />

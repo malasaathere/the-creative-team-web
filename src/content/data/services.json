@@ -64,40 +64,44 @@
     "packages": [
       {
         "id": "photo-mini",
-        "name": "Mini session",
+        "name": "Social",
         "priceFrom": null,
-        "blurb": "A short session for headshots or a few products.",
+        "blurb": "For photos you only need online.",
         "features": [
-          "Short session",
-          "Edited photos",
-          "Online gallery"
+          "Time: up to 2 hours",
+          "50 edited photos",
+          "Social media only",
+          "Online gallery to download"
         ],
-        "cta": "Book Mini"
+        "cta": "Ask about Social"
       },
       {
         "id": "photo-half",
-        "name": "Half day",
+        "name": "Album",
         "priceFrom": null,
-        "blurb": "Enough time for a team, a space and a story.",
+        "blurb": "For a day you want to hold on to.",
         "features": [
-          "Half-day session",
-          "Edited photos",
-          "2 locations",
-          "Online gallery"
+          "Time: up to 5 hours",
+          "150 edited photos",
+          "Printed album with 50 photos",
+          "Social media copies"
         ],
         "highlighted": true,
-        "cta": "Book Half day"
+        "cta": "Ask about Album"
       },
       {
         "id": "photo-full",
-        "name": "Final-day photography",
-        "priceFrom": 85000,
-        "blurb": "Complete coverage of your event day.",
+        "name": "Premium",
+        "priceFrom": null,
+        "blurb": "The full day, on paper and on your wall.",
         "features": [
-          "2 photographers",
-          "300 edited photos"
+          "Time: up to 10 hours",
+          "300 edited photos",
+          "Printed album with 100 photos",
+          "1 framed photo",
+          "Social media copies"
         ],
-        "cta": "Book Final-day photography"
+        "cta": "Ask about Premium"
       }
     ],
     "faqs": [
@@ -184,41 +188,43 @@
     "packages": [
       {
         "id": "video-reel",
-        "name": "Promotion reel",
-        "priceFrom": 10000,
-        "blurb": "One short vertical video for social.",
+        "name": "Reel",
+        "priceFrom": null,
+        "blurb": "Birthdays, parties and small launches.",
         "features": [
-          "Up to 30 seconds",
-          "Vertical",
+          "Event time: up to 3 hours",
+          "1-minute video",
+          "Vertical, for social media",
           "Captions and music"
         ],
-        "cta": "Book Promotion reel"
+        "cta": "Ask about Reel"
       },
       {
         "id": "video-event",
-        "name": "Final-day video",
-        "priceFrom": 70000,
-        "blurb": "Your event day, filmed and cut for social.",
+        "name": "Highlights",
+        "priceFrom": null,
+        "blurb": "Weddings, launches and company events.",
         "features": [
-          "2 videographers",
-          "1-minute highlight video",
-          "Three 30-second reels"
+          "Event time: up to 6 hours",
+          "3 to 5-minute highlight video",
+          "Two 30-second reels",
+          "Music and colour grade"
         ],
         "highlighted": true,
-        "cta": "Book Final-day video"
+        "cta": "Ask about Highlights"
       },
       {
         "id": "video-film",
-        "name": "Brand film",
+        "name": "Full film",
         "priceFrom": null,
-        "blurb": "A 1–3 minute film that tells your story.",
+        "blurb": "Weddings, concerts and full-day events.",
         "features": [
-          "Script and storyboard",
-          "Full-day shoot",
-          "Colour grade and sound mix",
-          "3 social cut-downs"
+          "Event time: up to 10 hours",
+          "15 to 20-minute film",
+          "3 to 5-minute highlight video",
+          "Three 30-second reels"
         ],
-        "cta": "Book Brand film"
+        "cta": "Ask about Full film"
       }
     ],
     "faqs": [
@@ -299,41 +305,43 @@
     ],
     "packages": [
       {
-        "id": "design-template",
-        "name": "Template flyer",
-        "priceFrom": 3000,
-        "blurb": "A set layout with your new details.",
+        "id": "design-5",
+        "name": "5 flyers",
+        "priceFrom": null,
+        "blurb": "For one event or offer.",
         "features": [
-          "1 flyer, 1080 × 1350 px",
-          "Set layout, new details",
-          "2 revision rounds"
+          "5 flyer designs",
+          "Post size for social media",
+          "2 revision rounds on each"
         ],
-        "cta": "Book Template flyer"
+        "cta": "Ask about 5 flyers"
       },
       {
-        "id": "design-flyer",
-        "name": "Artist-reveal flyer",
-        "priceFrom": 6000,
-        "blurb": "A custom design for each artist.",
+        "id": "design-10",
+        "name": "10 flyers",
+        "priceFrom": null,
+        "blurb": "For a campaign or a busy month.",
         "features": [
-          "1 custom flyer, 1080 × 1350 px",
-          "Made for one artist",
-          "2 revision rounds"
+          "10 flyer designs",
+          "Post and story sizes",
+          "2 revision rounds on each",
+          "One matching look"
         ],
         "highlighted": true,
-        "cta": "Book Artist-reveal flyer"
+        "cta": "Ask about 10 flyers"
       },
       {
-        "id": "design-logo",
-        "name": "Concert logo",
-        "priceFrom": 15000,
-        "blurb": "A logo that sets the look of your whole show.",
+        "id": "design-20",
+        "name": "20 flyers",
+        "priceFrom": null,
+        "blurb": "For a full season of promotion.",
         "features": [
-          "3 concepts to choose from",
-          "2 revision rounds",
-          "Print and web files"
+          "20 flyer designs",
+          "Post, story and print sizes",
+          "2 revision rounds on each",
+          "One matching look"
         ],
-        "cta": "Book Concert logo"
+        "cta": "Ask about 20 flyers"
       }
     ],
     "faqs": [
@@ -416,47 +424,7 @@
         "body": "Music, sound effects and files sized for every screen."
       }
     ],
-    "packages": [
-      {
-        "id": "motion-logo",
-        "name": "Logo animation",
-        "priceFrom": null,
-        "blurb": "One logo, one memorable move.",
-        "features": [
-          "Up to 6 seconds",
-          "2 style directions",
-          "Video and transparent files"
-        ],
-        "cta": "Book Logo animation"
-      },
-      {
-        "id": "motion-explainer",
-        "name": "Explainer",
-        "priceFrom": null,
-        "blurb": "One idea, explained in motion.",
-        "features": [
-          "Up to 60 seconds",
-          "Script and storyboard",
-          "Music and sound effects",
-          "2 rounds of changes"
-        ],
-        "highlighted": true,
-        "cta": "Book Explainer"
-      },
-      {
-        "id": "motion-kit",
-        "name": "Motion kit",
-        "priceFrom": null,
-        "blurb": "A full set of moving parts for your brand.",
-        "features": [
-          "Logo animation",
-          "Titles and lower thirds",
-          "Social loops",
-          "Editable templates"
-        ],
-        "cta": "Talk to us"
-      }
-    ],
+    "packages": [],
     "faqs": [
       {
         "q": "How long does an animation take?",
@@ -533,48 +501,7 @@
         "body": "Hosting, domain and a walkthrough of your admin."
       }
     ],
-    "packages": [
-      {
-        "id": "web-landing",
-        "name": "Landing page",
-        "priceFrom": null,
-        "blurb": "One focused page for a launch or campaign.",
-        "features": [
-          "1 page, mobile-first",
-          "Contact form",
-          "Basic SEO",
-          "1 month of support"
-        ],
-        "cta": "Book Landing"
-      },
-      {
-        "id": "web-site",
-        "name": "Business site",
-        "priceFrom": null,
-        "blurb": "A full website you can edit yourself.",
-        "features": [
-          "Several pages",
-          "Content admin",
-          "Scroll animations",
-          "3 months of support"
-        ],
-        "highlighted": true,
-        "cta": "Book Business site"
-      },
-      {
-        "id": "web-shop",
-        "name": "Online shop",
-        "priceFrom": null,
-        "blurb": "Products, cart, orders and payments.",
-        "features": [
-          "Everything in Business site",
-          "Product catalogue",
-          "Order management",
-          "Payment setup"
-        ],
-        "cta": "Talk to us"
-      }
-    ],
+    "packages": [],
     "faqs": [
       {
         "q": "Can I update the site myself?",
@@ -655,47 +582,7 @@
         "body": "Photos, films and a full handover after the event."
       }
     ],
-    "packages": [
-      {
-        "id": "event-day",
-        "name": "On the day",
-        "priceFrom": null,
-        "blurb": "You planned it. We run it.",
-        "features": [
-          "Timeline and supplier calls",
-          "On-site coordinator",
-          "Set-up and pack-down"
-        ],
-        "cta": "Book On the day"
-      },
-      {
-        "id": "event-full",
-        "name": "Full planning",
-        "priceFrom": null,
-        "blurb": "Everything from first idea to last guest.",
-        "features": [
-          "Venue and supplier sourcing",
-          "Budget and timeline",
-          "Invitations and event design",
-          "On-site crew"
-        ],
-        "highlighted": true,
-        "cta": "Book Full planning"
-      },
-      {
-        "id": "event-covered",
-        "name": "Planned & captured",
-        "priceFrom": null,
-        "blurb": "Full planning with our own photo and film crew.",
-        "features": [
-          "Everything in Full planning",
-          "Event photography",
-          "Highlight film",
-          "Social posts on the day"
-        ],
-        "cta": "Talk to us"
-      }
-    ],
+    "packages": [],
     "faqs": [
       {
         "q": "How early should we book?",
@@ -773,47 +660,7 @@
         "body": "A clear report and what we suggest next."
       }
     ],
-    "packages": [
-      {
-        "id": "digital-audit",
-        "name": "Audit",
-        "priceFrom": null,
-        "blurb": "Find out what is working and what is not.",
-        "features": [
-          "Website and search check",
-          "Ad account review",
-          "Written action plan"
-        ],
-        "cta": "Book Audit"
-      },
-      {
-        "id": "digital-monthly",
-        "name": "Monthly",
-        "priceFrom": null,
-        "blurb": "Ongoing campaigns, managed for you.",
-        "features": [
-          "Search and social ads",
-          "Creative included",
-          "Weekly adjustments",
-          "Monthly report"
-        ],
-        "highlighted": true,
-        "cta": "Book Monthly"
-      },
-      {
-        "id": "digital-launch",
-        "name": "Launch",
-        "priceFrom": null,
-        "blurb": "A push for a new product, shop or event.",
-        "features": [
-          "Campaign concept",
-          "Landing page",
-          "Ads and email",
-          "Results report"
-        ],
-        "cta": "Talk to us"
-      }
-    ],
+    "packages": [],
     "faqs": [
       {
         "q": "How is this different from social media marketing?",
@@ -890,48 +737,7 @@
         "body": "A clear monthly report and next month's plan."
       }
     ],
-    "packages": [
-      {
-        "id": "social-starter",
-        "name": "Starter",
-        "priceFrom": null,
-        "blurb": "A steady presence on one platform.",
-        "features": [
-          "Posts every month",
-          "1 platform",
-          "Captions and hashtags",
-          "Monthly report"
-        ],
-        "cta": "Book Starter"
-      },
-      {
-        "id": "social-growth",
-        "name": "Growth",
-        "priceFrom": null,
-        "blurb": "Posts, reels and community on two platforms.",
-        "features": [
-          "Posts and reels every month",
-          "2 platforms",
-          "Community replies",
-          "Ad management"
-        ],
-        "highlighted": true,
-        "cta": "Book Growth"
-      },
-      {
-        "id": "social-campaign",
-        "name": "Campaign",
-        "priceFrom": null,
-        "blurb": "A launch or promotion from idea to results.",
-        "features": [
-          "Campaign concept",
-          "Photo and video content",
-          "Paid ads",
-          "Results report"
-        ],
-        "cta": "Talk to us"
-      }
-    ],
+    "packages": [],
     "faqs": [
       {
         "q": "Which platforms do you manage?",
@@ -1012,47 +818,7 @@
         "body": "Final files and a short guide for using them."
       }
     ],
-    "packages": [
-      {
-        "id": "brand-starter",
-        "name": "Starter",
-        "priceFrom": null,
-        "blurb": "For a new business that needs a clean, simple start.",
-        "features": [
-          "Logo design, 2 concepts",
-          "Colour palette and fonts",
-          "2 rounds of changes"
-        ],
-        "cta": "Book Starter"
-      },
-      {
-        "id": "brand-pro",
-        "name": "Pro",
-        "priceFrom": null,
-        "blurb": "A full identity your team can use everywhere.",
-        "features": [
-          "Everything in Starter",
-          "Brand guidelines",
-          "Business cards and stationery",
-          "Social media templates"
-        ],
-        "highlighted": true,
-        "cta": "Book Pro"
-      },
-      {
-        "id": "brand-studio",
-        "name": "Studio",
-        "priceFrom": null,
-        "blurb": "Design, photo, video and launch handled together.",
-        "features": [
-          "Everything in Pro",
-          "Brand photo shoot",
-          "Launch video",
-          "A dedicated project lead"
-        ],
-        "cta": "Talk to us"
-      }
-    ],
+    "packages": [],
     "faqs": [
       {
         "q": "How long does a logo take?",

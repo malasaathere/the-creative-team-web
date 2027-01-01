@@ -34,7 +34,7 @@ export type MediaRef = {
 export type Package = {
   id: string;
   name: string;
-  /** Price in LKR. `null` shows "Ask for a quote". */
+  /** Price in LKR. `null` shows "Price on request". */
   priceFrom: number | null;
   blurb: string;
   features: string[];

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Package, Product, Project } from "@/content/types";
+import type { Package, Product, Project, Service } from "@/content/types";
 import { getService } from "@/content/services";
 import { cn, formatLKR, toneHex, vars } from "@/lib/utils";
 import { Media } from "./Media";
@@ -7,20 +7,7 @@ import { pillClass } from "./PillLink";
 
 /* ---------------------------------------------------------------- Package */
 
-export function PackageCard({
-  pkg,
-  href,
-  index = 0,
-  was,
-  badge = "Most popular",
-}: {
-  pkg: Package;
-  href: string;
-  index?: number;
-  /** Crossed-out price. The saving is worked out from it. */
-  was?: number | null;
-  badge?: string;
-}) {
+export function PackageCard({ pkg, href, index = 0 }: { pkg: Package; href: string; index?: number }) {
   const hi = pkg.highlighted;
   return (
     <div
@@ -29,12 +16,12 @@ export function PackageCard({
       className={cn("lift flex flex-col gap-5 rounded-card p-8", hi ? "on-dark bg-bg" : "border border-line bg-surface")}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[15px] font-semibold">{pkg.name}</p>
-        {hi ? <span className="rounded-full bg-[#0066DB] px-3 py-1.5 text-xs font-semibold text-white">{badge}</span> : null}
+        <p className={cn("text-[15px]", pkg.priceFrom === null ? "text-muted" : "font-semibold")}>{pkg.priceFrom === null ? "Price on request" : pkg.name}</p>
+        {hi ? <span className="rounded-full bg-[#0066DB] px-3 py-1.5 text-xs font-semibold text-white">Most popular</span> : null}
       </div>
       <p className="font-display text-[40px] leading-none font-semibold tracking-[-0.03em]">
         {pkg.priceFrom === null ? (
-          <span className="text-[26px] tracking-[-0.02em]">Ask for a quote</span>
+          pkg.name
         ) : (
           <>
             <span className="font-sans text-[15px] font-medium tracking-normal text-muted">LKR </span>
@@ -42,14 +29,6 @@ export function PackageCard({
           </>
         )}
       </p>
-      {was && pkg.priceFrom !== null && was > pkg.priceFrom ? (
-        <p className="-mt-2 flex flex-wrap justify-between gap-x-3 text-[15px]">
-          <s className="text-muted">
-            <span className="sr-only">Usual price </span>LKR {formatLKR(was)}
-          </s>
-          <span className="font-semibold text-blue-light">Save {formatLKR(was - pkg.priceFrom)}</span>
-        </p>
-      ) : null}
       <p className="text-[15px] leading-normal text-muted">{pkg.blurb}</p>
       <ul className="flex flex-grow flex-col gap-3 border-t border-line pt-5 text-[15px] text-soft">
         {pkg.features.map((f) => (
@@ -63,6 +42,32 @@ export function PackageCard({
       </ul>
       <Link href={href} className={pillClass({ variant: hi ? "solid" : "outline" })}>
         {pkg.cta}
+      </Link>
+    </div>
+  );
+}
+
+/** For a service without fixed packages: what it covers, and a way to ask for a quote. */
+export function QuoteCard({ service: s, index = 0 }: { service: Service; index?: number }) {
+  return (
+    <div id={s.slug} data-reveal style={vars({ "--i": index })} className="lift flex scroll-mt-28 flex-col gap-5 rounded-card border border-line bg-surface p-8">
+      <h3 className="text-[26px] leading-tight font-semibold tracking-[-0.03em]">{s.name}</h3>
+      <p className="text-[15px] leading-normal text-muted">{s.summary}</p>
+      <ul className="flex grow flex-col gap-3 border-t border-line pt-5 text-[15px] text-soft">
+        {s.offerings.map((o) => (
+          <li key={o.title} className="flex gap-2.5">
+            <span aria-hidden="true" className="text-blue-light">
+              ✓
+            </span>
+            {o.title}
+          </li>
+        ))}
+      </ul>
+      <Link href={`/contact?service=${s.slug}`} className={pillClass({ variant: "outline" })}>
+        Contact us for a quote
+      </Link>
+      <Link href={`/services/${s.slug}`} className="text-center text-[15px] font-semibold hover:text-blue-light">
+        About {s.shortName.toLowerCase()} <span aria-hidden="true">→</span>
       </Link>
     </div>
   );
