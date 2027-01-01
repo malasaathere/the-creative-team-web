@@ -1,6 +1,6 @@
 // The studio: edit everything on the website. Nothing here changes the site until Publish.
 import * as gh from "./github.js?v=2";
-import { sections, SOCIAL } from "./schema.js?v=3";
+import { sections, SOCIAL } from "./schema.js?v=4";
 
 const $ = (id) => document.getElementById(id);
 /** el("button", { class: "btn", onclick }, "Text", child) */
@@ -251,6 +251,7 @@ function problems() {
 }
 /** New projects and products get their address from their name; the address then stays the same. */
 function tidy() {
+  for (const s of doc.services) for (const p of s.packages) if (!p.id) p.id = `${s.slug}-${uid()}`;
   for (const [list, name] of [["projects", "title"], ["albums", "title"], ["products", "name"]]) for (const x of doc[list]) if (!x.slug && x[name].trim()) {
     let b = x[name].toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || list.slice(0, -1) + "-" + uid();
     // An album that isn't listed gets an address nobody can guess.

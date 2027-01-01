@@ -72,11 +72,11 @@
   "packages": {
     "eyebrow": "Packages",
     "title": "Simple packages\nfor every stage",
-    "intro": "Pick a package for any service, or ask us for a quote. Every package can be adjusted to your project.",
+    "intro": "Choose a size for photos, videos or flyers. For everything else, tell us your plan and we’ll send you a quote.",
     "faqs": [
       {
-        "q": "Are these final prices?",
-        "a": "Yes, for what each package lists. If you need something different, or a package has no price yet, ask us and we’ll send you a quote."
+        "q": "How do I get a price?",
+        "a": "Choose a package, or tell us what you need. We’ll talk it through and send you an exact price in writing."
       },
       {
         "q": "Can I mix services?",
@@ -92,170 +92,9 @@
       }
     ],
     "ctaEyebrow": "Not sure which package fits?",
-    "ctaTitle": "Let's talk it through"
-  },
-  "campaign": {
-    "eyebrow": "For concerts",
-    "title": "Concert campaign\npackages",
-    "intro": "Logo, flyers, reels and final-day coverage for your concert.",
-    "packages": [
-      {
-        "id": "concert-opening",
-        "name": "Opening Act",
-        "price": 130000,
-        "was": 150000,
-        "blurb": "The full online campaign, before the final day",
-        "features": [
-          {
-            "title": "Concert logo",
-            "note": "3 concepts to choose from"
-          },
-          {
-            "title": "20 flyers",
-            "note": "Artist reveals and template type"
-          },
-          {
-            "title": "8 promotion reels",
-            "note": "Up to 30 seconds each"
-          }
-        ],
-        "cta": "Book Opening Act"
-      },
-      {
-        "id": "concert-headliner",
-        "name": "Headliner",
-        "price": 200000,
-        "was": 250000,
-        "blurb": "The full campaign, with final-day photos and video",
-        "features": [
-          {
-            "title": "Concert logo",
-            "note": "3 concepts to choose from"
-          },
-          {
-            "title": "30 flyers",
-            "note": "Artist reveals and template type"
-          },
-          {
-            "title": "10 promotion reels",
-            "note": "Up to 30 seconds each"
-          },
-          {
-            "title": "Final-day photography",
-            "note": "2 photographers, 300 edited photos"
-          },
-          {
-            "title": "Final-day videography",
-            "note": "2 videographers, 1-minute highlight video"
-          },
-          {
-            "title": "3 final-day reels",
-            "note": "30 seconds each"
-          }
-        ],
-        "cta": "Book Headliner",
-        "highlighted": true
-      },
-      {
-        "id": "concert-encore",
-        "name": "Encore",
-        "price": 260000,
-        "was": 315000,
-        "blurb": "The biggest push, with more flyers and reels",
-        "features": [
-          {
-            "title": "Concert logo",
-            "note": "3 concepts to choose from"
-          },
-          {
-            "title": "35–40 flyers",
-            "note": "Artist reveals and template type"
-          },
-          {
-            "title": "12 promotion reels",
-            "note": "Up to 30 seconds each"
-          },
-          {
-            "title": "Final-day photography",
-            "note": "2 photographers, 300 edited photos"
-          },
-          {
-            "title": "Final-day videography",
-            "note": "2 videographers, 1-minute highlight video"
-          },
-          {
-            "title": "3 final-day reels",
-            "note": "30 seconds each"
-          }
-        ],
-        "cta": "Book Encore"
-      }
-    ],
-    "included": [
-      "One matching look across the whole campaign",
-      "2 revision rounds on the logo and each flyer",
-      "Logo files ready for print and web",
-      "Everything delivered on a shared drive"
-    ],
-    "pricesTitle": "Individual prices",
-    "pricesIntro": "Pick only what you need, or add it to a package.",
-    "prices": [
-      {
-        "name": "Concert logo",
-        "note": "3 concepts, 2 revision rounds, print and web files",
-        "price": "LKR 15,000"
-      },
-      {
-        "name": "Artist-reveal flyer",
-        "note": "Custom design for each artist, 1080 × 1350 px, 2 revision rounds",
-        "price": "LKR 6,000"
-      },
-      {
-        "name": "Template flyer",
-        "note": "Set layout with new details, 1080 × 1350 px, 2 revision rounds",
-        "price": "LKR 3,000"
-      },
-      {
-        "name": "Promotion reel",
-        "note": "Up to 30 seconds, vertical, with captions and music",
-        "price": "LKR 10,000"
-      },
-      {
-        "name": "Final-day photography",
-        "note": "2 photographers, 300 edited photos",
-        "price": "LKR 85,000"
-      },
-      {
-        "name": "Final-day videography",
-        "note": "2 videographers, 1-minute highlight video, three 30-second reels",
-        "price": "LKR 70,000"
-      },
-      {
-        "name": "Photography + videography",
-        "note": "Both together. Save LKR 10,000",
-        "price": "LKR 145,000"
-      },
-      {
-        "name": "Extra flyer size",
-        "note": "Story or landscape",
-        "price": "LKR 500"
-      },
-      {
-        "name": "Extra flyer revision",
-        "note": "",
-        "price": "LKR 300"
-      },
-      {
-        "name": "Rush flyer delivery",
-        "note": "Within 24 hours",
-        "price": "+50%"
-      }
-    ],
-    "terms": [
-      "50% advance to start, balance on delivery.",
-      "Client provides the line-up, event details and sponsor logos.",
-      "Travel outside Colombo is quoted separately."
-    ]
+    "ctaTitle": "Let's talk it through",
+    "quoteTitle": "Let’s discuss your project",
+    "quoteIntro": "Every one of these is different, so we don’t use fixed packages. Contact us, tell us what you need, and we’ll send you a quote."
   },
   "shop": {
     "eyebrow": "Shop",

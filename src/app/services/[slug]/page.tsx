@@ -5,10 +5,12 @@ import { PackageCard } from "@/components/ui/Cards";
 import { Faq } from "@/components/ui/Faq";
 import { Media } from "@/components/ui/Media";
 import { PageHero } from "@/components/ui/PageHero";
-import { PillLink } from "@/components/ui/PillLink";
+import { PillLink, pillClass } from "@/components/ui/PillLink";
 import { Container, SectionHeader, Tag } from "@/components/ui/Section";
+import { pages } from "@/content/pages";
 import { projectsForService } from "@/content/projects";
 import { getService, nextService, services } from "@/content/services";
+import { site } from "@/content/site";
 import { cn, toneHex, vars } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -101,12 +103,31 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       {/* PACKAGES */}
       <Container className="py-20">
-        <SectionHeader align="center" eyebrow={`${s.shortName} packages`} title="Choose your package" />
-        <div className="grid gap-5 md:grid-cols-3">
-          {s.packages.map((p, i) => (
-            <PackageCard key={p.id} pkg={p} index={i} href={`/book?package=${p.id}`} />
-          ))}
-        </div>
+        {s.packages.length ? (
+          <>
+            <SectionHeader align="center" eyebrow={`${s.shortName} packages`} title="Choose your package" />
+            <div className="grid gap-5 md:grid-cols-3">
+              {s.packages.map((p, i) => (
+                <PackageCard key={p.id} pkg={p} index={i} href={`/book?package=${p.id}`} />
+              ))}
+            </div>
+          </>
+        ) : (
+          <div data-reveal className="flex flex-col items-start justify-between gap-8 rounded-card border border-line bg-surface p-8 sm:p-12 lg:flex-row lg:items-center">
+            <div className="max-w-[620px]">
+              <h2 className="text-[clamp(28px,3vw,42px)] leading-[1.05] font-bold tracking-[-0.03em]">{pages.packages.quoteTitle}</h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-soft">Contact us, tell us what you need, and we’ll send you a quote.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href={`/contact?service=${s.slug}`} className={pillClass({})}>
+                Contact us for a quote
+              </Link>
+              <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`} className={pillClass({ variant: "outline" })}>
+                Call {site.contact.phone}
+              </a>
+            </div>
+          </div>
+        )}
       </Container>
 
       {/* WORK */}
