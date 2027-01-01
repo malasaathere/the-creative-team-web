@@ -7,7 +7,20 @@ import { pillClass } from "./PillLink";
 
 /* ---------------------------------------------------------------- Package */
 
-export function PackageCard({ pkg, href, index = 0 }: { pkg: Package; href: string; index?: number }) {
+export function PackageCard({
+  pkg,
+  href,
+  index = 0,
+  was,
+  badge = "Most popular",
+}: {
+  pkg: Package;
+  href: string;
+  index?: number;
+  /** Crossed-out price. The saving is worked out from it. */
+  was?: number | null;
+  badge?: string;
+}) {
   const hi = pkg.highlighted;
   return (
     <div
@@ -17,7 +30,7 @@ export function PackageCard({ pkg, href, index = 0 }: { pkg: Package; href: stri
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-[15px] font-semibold">{pkg.name}</p>
-        {hi ? <span className="rounded-full bg-[#0066DB] px-3 py-1.5 text-xs font-semibold text-white">Most popular</span> : null}
+        {hi ? <span className="rounded-full bg-[#0066DB] px-3 py-1.5 text-xs font-semibold text-white">{badge}</span> : null}
       </div>
       <p className="font-display text-[40px] leading-none font-semibold tracking-[-0.03em]">
         {pkg.priceFrom === null ? (
@@ -29,6 +42,14 @@ export function PackageCard({ pkg, href, index = 0 }: { pkg: Package; href: stri
           </>
         )}
       </p>
+      {was && pkg.priceFrom !== null && was > pkg.priceFrom ? (
+        <p className="-mt-2 flex flex-wrap justify-between gap-x-3 text-[15px]">
+          <s className="text-muted">
+            <span className="sr-only">Usual price </span>LKR {formatLKR(was)}
+          </s>
+          <span className="font-semibold text-blue-light">Save {formatLKR(was - pkg.priceFrom)}</span>
+        </p>
+      ) : null}
       <p className="text-[15px] leading-normal text-muted">{pkg.blurb}</p>
       <ul className="flex flex-grow flex-col gap-3 border-t border-line pt-5 text-[15px] text-soft">
         {pkg.features.map((f) => (
